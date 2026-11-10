@@ -232,7 +232,7 @@ function LeadForm({ onSubmit }) {
     while (out.length < 12) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) out.push(new Date(d)); }
     return out;
   }, []);
-  const tagKey = (d) => d.toISOString().slice(0, 10);
+  const tagKey = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   const selTag = tage.find((d) => tagKey(d) === f.terminDatum);
   const slots = selTag && selTag.getDay() === 6 ? ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"] : ["10:00", "11:00", "12:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
   const terminOk = f.terminArt !== "direkt" || (f.terminDatum && f.terminZeit);
@@ -540,6 +540,9 @@ function Funnel({ open, onClose, startView }) {
       termin_wunsch: d.terminText || "",
       termin_datum: d.terminDatum || "",
       termin_uhrzeit: d.terminZeit || "",
+      // CRM-Felder: Wunschtermin (JJJJ-MM-TT / HH:MM, 24 h) – leer bei "Termin später planen"
+      wunschtermin_datum: d.terminArt === "direkt" ? (d.terminDatum || "") : "",
+      wunschtermin_uhrzeit: d.terminArt === "direkt" ? (d.terminZeit || "") : "",
       // Neue Küche
       nk_starttermin: answers.zeit || "",
       nk_form: answers.kform || "",
@@ -559,7 +562,7 @@ function Funnel({ open, onClose, startView }) {
       alte_kueche_bild_data: (!altData.ak_bild_url && altData.ak_bild_data && altData.ak_bild_data.length < 300000) ? altData.ak_bild_data : "",
       // Kampagne / Tracking (dauerhaft über REH_TRACK)
       kategorie: "Küche",
-      kampagne: pick("kampagne") || pick("utm_campaign"),
+      kampagne: "0-prozent-finanzierung", // exakter Kampagnenname im CRM
       utm_source: pick("utm_source"),
       utm_medium: pick("utm_medium"),
       utm_campaign: pick("utm_campaign"),
