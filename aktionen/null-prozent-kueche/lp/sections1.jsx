@@ -4,11 +4,11 @@ function Header() {
   const L = window.LP;
   return (
     <header style={{ position: "sticky", top: 0, zIndex: 30, background: "rgba(255,255,255,0.96)", backdropFilter: "blur(8px)", boxShadow: "var(--shadow-sm)" }}>
-      <div style={{ maxWidth: 1140, margin: "0 auto", padding: "12px var(--gutter)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
+      <div className="lp-hd-in" style={{ maxWidth: 1140, margin: "0 auto", padding: "12px var(--gutter)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <a href="#" onClick={(e) => e.preventDefault()} style={{ display: "block", textDecoration: "none" }}>
-            <img src={L.logos.farbig} alt="Interliving Rehmann" style={{ height: 46, display: "block" }} />
-            <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 4, fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 12.5, color: "var(--text-muted)" }}>
+            <img className="lp-hd-logo" src={L.logos.farbig} alt="Interliving Rehmann" style={{ height: 46, display: "block" }} />
+            <div className="lp-hd-tag" style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 4, fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 12.5, color: "var(--text-muted)" }}>
               <I name="map-pin" size={13} color="var(--reh-red)" /> Ihr Möbelhaus in Velbert · direkt an der A44
             </div>
           </a>
@@ -19,8 +19,8 @@ function Header() {
           </a>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <a href={"tel:" + L.kontakt.telefonHref} style={{ display: "inline-flex", alignItems: "center", gap: 9, color: "var(--navy-500)", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 19, textDecoration: "none", whiteSpace: "nowrap" }}>
-            <I name="phone" size={20} color="var(--reh-red)" /> <span className="hide-sm">{L.kontakt.telefon}</span>
+          <a className="lp-hd-tel" href={"tel:" + L.kontakt.telefonHref} aria-label={"Anrufen: " + L.kontakt.telefon} style={{ display: "inline-flex", alignItems: "center", gap: 9, color: "var(--navy-500)", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 19, textDecoration: "none", whiteSpace: "nowrap" }}>
+            <I name="phone" size={20} color="var(--reh-red)" /> <span className="hide-sm">{L.kontakt.telefon}</span><span className="lp-hd-tel-m" style={{ display: "none" }}>Anrufen</span>
           </a>
           <div className="hide-sm"><CTA size="md" icon="arrow-right">{window.npCta(true)}</CTA></div>
         </div>
@@ -59,7 +59,7 @@ function Hero() {
     return () => { mq.removeEventListener ? mq.removeEventListener("change", update) : mq.removeListener(update); };
   }, []);
   return (
-    <section style={{ background: "linear-gradient(165deg, var(--navy-500) 0%, var(--navy-600) 60%, var(--navy-700) 100%)", color: "#fff", position: "relative", overflow: "hidden" }}>
+    <section style={{ background: "linear-gradient(165deg, #334A55 0%, #334A55 60%, #334A55 100%)", color: "#fff", position: "relative", overflow: "hidden" }}>
       {hasVideo && (
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex: 0 }}>
           {hasSelf ? (
@@ -78,8 +78,8 @@ function Hero() {
             />
           )}
           {/* Lesbarkeits-Scrim über dem Hintergrund */}
-          <div style={{ position: "absolute", inset: 0, zIndex: 2, background: "linear-gradient(100deg, rgba(20,32,45,0.93) 0%, rgba(20,32,45,0.78) 42%, rgba(20,32,45,0.45) 72%, rgba(20,32,45,0.30) 100%)" }} />
-          <div style={{ position: "absolute", inset: 0, zIndex: 2, background: "linear-gradient(180deg, rgba(20,32,45,0.55) 0%, rgba(20,32,45,0) 22%, rgba(20,32,45,0) 70%, rgba(20,32,45,0.5) 100%)" }} />
+          <div style={{ position: "absolute", inset: 0, zIndex: 2, background: "linear-gradient(100deg, rgba(51,74,85,0.93) 0%, rgba(51,74,85,0.78) 42%, rgba(51,74,85,0.45) 72%, rgba(51,74,85,0.30) 100%)" }} />
+          <div style={{ position: "absolute", inset: 0, zIndex: 2, background: "linear-gradient(180deg, rgba(51,74,85,0.55) 0%, rgba(51,74,85,0) 22%, rgba(51,74,85,0) 70%, rgba(51,74,85,0.5) 100%)" }} />
         </div>
       )}
       {hasVideo && (
@@ -88,7 +88,7 @@ function Hero() {
       <div style={{ position: "relative", zIndex: 2, maxWidth: hasVideo ? 1000 : 1140, margin: "0 auto", padding: "56px var(--gutter) 72px", display: "grid", gridTemplateColumns: hasVideo ? "1fr" : "1.06fr 0.94fr", gap: 56, alignItems: "center" }} className="hero-grid">
         <div style={{ maxWidth: hasVideo ? 680 : "none" }}>
           <h1 style={{ color: "#fff", fontSize: 66, lineHeight: 1.0, letterSpacing: "-0.02em", margin: "0 0 22px" }}>
-            Ihre Traumküche<br />für <span style={{ color: "var(--yellow-400, #FFE500)" }}>0 % Zinsen.</span>
+            Ihre Traumküche<br />für <span style={{ color: "var(--yellow-400, #E8DDCB)" }}>0 % Zinsen.</span>
           </h1>
           <p style={{ fontSize: 25, lineHeight: 1.45, color: "var(--neutral-200)", margin: "0 0 14px", maxWidth: 540, fontWeight: 500 }}>
             Exklusiv im {L.aktion.monat}: <b style={{ color: "#fff" }}>0 % Finanzierung auf {L.aktion.finanzierungMonate} Monate</b>, ohne Anzahlung und ohne Gebühren. Nur für 30 Kundinnen und Kunden.
@@ -115,7 +115,7 @@ function Hero() {
 
         {!hasVideo && (
         <div style={{ position: "relative" }}>
-          <div style={{ borderRadius: 24, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.4)", aspectRatio: "4/5", background: "var(--navy-700)", transform: `translateY(${py * -0.06}px)`, transition: "transform 0.1s linear" }}>
+          <div style={{ borderRadius: 24, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.4)", aspectRatio: "4/5", background: "#334A55", transform: `translateY(${py * -0.06}px)`, transition: "transform 0.1s linear" }}>
             <image-slot id="lp-hero-kueche" shape="rect" fit="cover" placeholder="Küchenfoto (hochkant, hell) hier ablegen" style={{ width: "100%", height: "100%" }}></image-slot>
           </div>
           <div style={{ position: "absolute", bottom: -24, left: -24, transform: `translateY(${py * 0.08}px)`, transition: "transform 0.1s linear" }}><Seal size={150} /></div>
@@ -204,7 +204,7 @@ function Steps() {
           <Reveal key={s.n} delay={i * 110} style={{ position: "relative", textAlign: "center", padding: "0 6px" }}>
             <div style={{ position: "relative", width: 92, height: 92, margin: "0 auto 20px" }}>
               <div style={{ width: 92, height: 92, borderRadius: 999, background: "var(--surface-brand-soft)", color: "var(--reh-red)", display: "flex", alignItems: "center", justifyContent: "center" }}><I name={s.icon} size={44} /></div>
-              <span style={{ position: "absolute", top: -6, right: -6, width: 34, height: 34, borderRadius: 999, background: "var(--navy-500)", color: "#fff", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", border: "3px solid #fff" }}>{s.n}</span>
+              <span style={{ position: "absolute", top: -6, right: -6, width: 34, height: 34, borderRadius: 999, background: "#334A55", color: "#fff", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center", border: "3px solid #fff" }}>{s.n}</span>
             </div>
             <h3 style={{ fontSize: 22, margin: "0 0 8px" }}>{s.t}</h3>
             <p style={{ fontSize: 17, lineHeight: 1.5, color: "var(--text-body)", margin: 0 }}>{s.s}</p>

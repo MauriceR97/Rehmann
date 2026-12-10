@@ -26,7 +26,7 @@ function I({ name, size = 24, stroke = 1.9, color = "currentColor", style = {} }
 }
 
 // Brand CTA button — opens the funnel by default
-function CTA({ children, onClick, size = "lg", variant = "primary", icon = "arrow-right", block = false, style = {} }) {
+function CTA({ children, sub: subProp, onClick, size = "lg", variant = "primary", icon = "arrow-right", block = false, style = {} }) {
   const [h, setH] = useState(false);
   const sizes = {
     sm: { main: 15.5, sub: 11.5, padY: 9, padL: 18, chip: 30, gap: 12, radius: 12 },
@@ -36,12 +36,12 @@ function CTA({ children, onClick, size = "lg", variant = "primary", icon = "arro
   }[size] || { main: 21, sub: 13.5, padY: 13, padL: 28, chip: 46, gap: 20, radius: 16 };
   const v = {
     primary: { bg: "linear-gradient(180deg, #F2222E 0%, #D90512 100%)", color: "#fff", sub: "rgba(255,255,255,0.86)", chipBg: "#fff", chipFg: "var(--reh-red)", shadow: h ? "0 18px 38px rgba(227,6,19,0.42)" : "0 12px 28px rgba(227,6,19,0.32)", ring: "inset 0 1px 0 rgba(255,255,255,0.28)" },
-    navy: { bg: "linear-gradient(180deg, #2E4766 0%, #1B2B3D 100%)", color: "#fff", sub: "rgba(255,255,255,0.78)", chipBg: "#FFE500", chipFg: "#1B2B3D", shadow: h ? "0 18px 38px rgba(27,43,61,0.38)" : "0 12px 28px rgba(27,43,61,0.28)", ring: "inset 0 1px 0 rgba(255,255,255,0.16)" },
+    navy: { bg: "linear-gradient(180deg, #2E4766 0%, #334A55 100%)", color: "#fff", sub: "rgba(255,255,255,0.78)", chipBg: "#E8DDCB", chipFg: "#334A55", shadow: h ? "0 18px 38px rgba(51,74,85,0.38)" : "0 12px 28px rgba(51,74,85,0.28)", ring: "inset 0 1px 0 rgba(255,255,255,0.16)" },
     white: { bg: "#fff", color: "#1B2B3D", sub: "var(--text-muted)", chipBg: "var(--reh-red)", chipFg: "#fff", shadow: h ? "0 18px 38px rgba(0,0,0,0.24)" : "0 12px 28px rgba(0,0,0,0.16)", ring: "inset 0 0 0 1px rgba(27,43,61,0.06)" },
   }[variant] || {};
   const txt = typeof children === "string" ? children.split("|") : null;
   const main = txt ? txt[0] : children;
-  const sub = txt && txt[1];
+  const sub = subProp || (txt && txt[1]);
   const padR = icon ? Math.round(sizes.padY * 0.7) : sizes.padL;
   return (
     <button className="lp-cta" onClick={onClick || (() => window.openFunnel && window.openFunnel())}

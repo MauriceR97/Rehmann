@@ -18,14 +18,34 @@ function App() {
     } catch (e) {}
   }, []);
 
+  // Sitelink-Anker (#kuechen, #kuechenwelten, #faq, #bewertungen …): nach dem Rendern hinscrollen
+  React.useEffect(() => {
+    const alias = { monatsraten: "kuechen", bewertungen: "stimmen", rezensionen: "stimmen", fragen: "faq" };
+    const go = () => {
+      let h = decodeURIComponent((location.hash || "").slice(1));
+      if (!h) return;
+      h = alias[h] || h;
+      let tries = 0;
+      const t = setInterval(() => {
+        const el = document.getElementById(h);
+        if (el || ++tries > 40) {
+          clearInterval(t);
+          if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: "auto" });
+        }
+      }, 100);
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, []);
+
   return (
     <div>
       <Header />
       <HeroNP />
-      <ProblemNP />
+      <KuechenRaten />
       <Angebot />
       <MarkenNP />
-      <KuechenRaten />
       <VergleichNP />
       <HausGalerieNP />
       <KuechenweltNP />

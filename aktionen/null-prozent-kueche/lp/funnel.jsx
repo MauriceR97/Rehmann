@@ -229,7 +229,12 @@ function LeadForm({ onSubmit }) {
   const set = (k) => (e) => up(k, e.target.type === "checkbox" ? e.target.checked : e.target.value);
   const tage = React.useMemo(() => {
     const out = []; const d = new Date(); d.setHours(12, 0, 0, 0);
-    while (out.length < 12) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) out.push(new Date(d)); }
+    const ende = new Date(2026, 11, 31, 12, 0, 0, 0); // Aktion gilt bis 31.12.2026
+    const zu = { "12-25": 1, "12-26": 1 }; // gesetzliche Feiertage
+    if (d < ende) {
+      while (true) { d.setDate(d.getDate() + 1); if (d > ende) break; if (d.getDay() !== 0 && !zu[(d.getMonth() + 1) + "-" + d.getDate()]) out.push(new Date(d)); }
+    }
+    if (!out.length) { while (out.length < 12) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) out.push(new Date(d)); } }
     return out;
   }, []);
   const tagKey = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -262,7 +267,7 @@ function LeadForm({ onSubmit }) {
   };
   return (
     <div style={{ animation: "fadeUp 0.35s var(--ease-out) both", maxWidth: 680, margin: "0 auto" }}>
-      <div style={{ background: "#fff", border: "1px solid " + FN.line, borderRadius: 18, boxShadow: "0 24px 50px -34px rgba(27,43,61,0.45)", padding: "28px 28px 26px", display: "flex", flexDirection: "column", gap: 18 }} className="np-ticket">
+      <div style={{ background: "#fff", border: "1px solid " + FN.line, borderRadius: 18, boxShadow: "0 24px 50px -34px rgba(51,74,85,0.45)", padding: "28px 28px 26px", display: "flex", flexDirection: "column", gap: 18 }} className="np-ticket">
         <div style={{ position: "relative", paddingRight: 100, minHeight: 78 }}>
           <span aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, width: 84, minHeight: 76, borderRadius: 16, background: "linear-gradient(180deg, #F2222E 0%, #D90512 100%)", color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "8px 6px", boxSizing: "border-box", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 10px 22px rgba(227,6,19,0.3)", transform: "rotate(3deg)" }}><span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 32, lineHeight: 0.95, letterSpacing: "-0.03em" }}>0 %</span><span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 13.5, lineHeight: 1.1, marginTop: 4, textAlign: "center" }}>{L.aktion.finanzierungMonate} Monate</span></span>
           <div style={{ fontFamily: "var(--font-sans)", fontWeight: 700, fontSize: 13.5, color: FN.red, marginBottom: 6 }}>0 % Finanzierung · {L.aktion.finanzierungMonate} Monate · ohne Anzahlung</div>
@@ -285,25 +290,27 @@ function LeadForm({ onSubmit }) {
           {choice("spaeter", "clock", "Termin später planen")}
         </div>
         {f.terminArt === "direkt" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 12, padding: "16px", borderRadius: 12, background: FN.soft }}>
+          <div className="np-termin" style={{ display: "flex", flexDirection: "column", gap: 12, padding: "16px", borderRadius: 12, background: FN.soft }}>
             <div style={{ display: "flex", gap: 12, alignItems: "flex-start", fontSize: 14, lineHeight: 1.5, color: FN.navy }}>
               <I name="map-pin" size={18} color="var(--reh-red)" style={{ marginTop: 2 }} />
               <span><b>Ihre persönliche Küchenplanung</b> in unserer Ausstellung, Flandersbacher Weg 2 in Velbert. Ca. 60 bis 90 Minuten, kostenfrei und unverbindlich. Bringen Sie gern Maße oder Fotos Ihres Raums mit.</span>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "var(--font-sans)", fontWeight: 700, fontSize: 14, color: FN.navy }}><span style={{ width: 22, height: 22, borderRadius: 999, background: FN.red, color: "#fff", fontSize: 12, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>1</span>Wunschtag wählen</div>
-            <div className="np-tage" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4, scrollbarWidth: "none" }}>
-              {tage.map((d) => {
-                const k = tagKey(d), on = f.terminDatum === k;
-                return (
-                  <button type="button" key={k} onClick={() => { up("terminDatum", k); up("terminZeit", ""); }} aria-pressed={on}
-                    style={{ flex: "0 0 auto", width: 70, padding: "10px 0", borderRadius: 10, cursor: "pointer", textAlign: "center", fontFamily: "var(--font-sans)",
-                      border: "1.5px solid " + (on ? FN.red : FN.line), background: on ? FN.red : "#fff", color: on ? "#fff" : FN.navy }}>
-                    <div style={{ fontSize: 12, fontWeight: 700, opacity: 0.8, textTransform: "uppercase", letterSpacing: "0.06em" }}>{d.toLocaleDateString("de-DE", { weekday: "short" }).replace(".", "")}</div>
-                    <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 21, lineHeight: 1.15 }}>{d.getDate()}</div>
-                    <div style={{ fontSize: 12, fontWeight: 600, opacity: 0.8 }}>{d.toLocaleDateString("de-DE", { month: "short" }).replace(".", "")}</div>
-                  </button>
-                );
-              })}
+            <div className="np-kal" style={{ background: "#fff", border: "1px solid " + FN.line, borderRadius: 12, padding: "12px 8px 12px" }}>
+              <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 15, color: FN.navy, textAlign: "center", marginBottom: 10 }}>{tage[0].toLocaleDateString("de-DE", { month: "long", year: "numeric" })}{tage[tage.length - 1].getMonth() !== tage[0].getMonth() ? " bis " + tage[tage.length - 1].toLocaleDateString("de-DE", { month: "long", year: "numeric" }) : ""}</div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0,1fr))", gap: 4 }}>
+                {["Mo", "Di", "Mi", "Do", "Fr", "Sa"].map((w) => <div key={w} style={{ textAlign: "center", fontSize: 11.5, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: FN.muted, paddingBottom: 2 }}>{w}</div>)}
+                {tage.map((d, i) => {
+                  const k = tagKey(d), on = f.terminDatum === k;
+                  return (
+                    <button type="button" key={k} onClick={() => { up("terminDatum", k); up("terminZeit", ""); }} aria-pressed={on} aria-label={d.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}
+                      style={{ gridColumnStart: d.getDay(), minHeight: 46, padding: 0, borderRadius: 9, cursor: "pointer", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 17, lineHeight: 1,
+                        border: "1.5px solid " + (on ? FN.red : FN.line), background: on ? FN.red : "#fff", color: on ? "#fff" : FN.navy }}>
+                      {d.getDate()}{d.getMonth() !== tage[0].getMonth() && <span style={{ display: "block", fontFamily: "var(--font-sans)", fontSize: 10, fontWeight: 600, marginTop: 2, opacity: 0.8 }}>{d.toLocaleDateString("de-DE", { month: "short" }).replace(".", "")}</span>}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
             {f.terminDatum && <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "var(--font-sans)", fontWeight: 700, fontSize: 14, color: FN.navy }}><span style={{ width: 22, height: 22, borderRadius: 999, background: FN.red, color: "#fff", fontSize: 12, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>2</span>Uhrzeit wählen</div>}
             {f.terminDatum && (
@@ -315,6 +322,7 @@ function LeadForm({ onSubmit }) {
               </div>
             )}
             {err(terminOk) && <div style={{ fontSize: 13.5, fontWeight: 600, color: FN.red }}>Bitte wählen Sie Tag und Uhrzeit.</div>}
+            {selTag && f.terminZeit && <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "11px 13px", borderRadius: 10, background: "#fff", border: "1.5px solid " + FN.red, fontSize: 14.5, fontWeight: 700, color: FN.navy }}><I name="calendar-check" size={18} color="var(--reh-red)" style={{ flex: "none" }} /><span>{selTag.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }) + " um " + f.terminZeit + " Uhr"}</span></div>}
             <div style={{ fontSize: 13, color: FN.muted }}>Wir bestätigen Ihren Wunschtermin kurz telefonisch.</div>
           </div>
         )}
@@ -387,7 +395,7 @@ function ThankYou({ data, onClose }) {
       {yt && (
         <div style={{ maxWidth: 620, margin: "0 auto 30px" }}>
           <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 19, color: "var(--text-strong)", marginBottom: 14 }}>Lernen Sie uns schon jetzt kennen</div>
-          <div style={{ position: "relative", aspectRatio: "16/9", borderRadius: 18, overflow: "hidden", background: "var(--navy-700)", boxShadow: "0 16px 40px rgba(0,0,0,0.2)" }}>
+          <div style={{ position: "relative", aspectRatio: "16/9", borderRadius: 18, overflow: "hidden", background: "#334A55", boxShadow: "0 16px 40px rgba(0,0,0,0.2)" }}>
             <iframe src={`https://www.youtube-nocookie.com/embed/${yt}?rel=0`} title="Unsere Küchenabteilung" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}></iframe>
           </div>
         </div>
@@ -613,19 +621,19 @@ function Funnel({ open, onClose, startView }) {
     <div style={{ position: "fixed", inset: 0, zIndex: 100, background: "var(--surface-page)", display: "flex", flexDirection: "column" }}>
       {/* Top bar */}
       <div style={{ flex: "none", background: "#fff", borderBottom: "1px solid var(--border-subtle)" }}>
-        <div style={{ maxWidth: 720, margin: "0 auto", padding: "12px var(--gutter) 10px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+        <div className="fn-top" style={{ maxWidth: 720, margin: "0 auto", padding: "12px var(--gutter) 10px" }}>
+          <div className="fn-row" style={{ display: "flex", alignItems: "center", gap: 14 }}>
             {(step > 0 && !isThanks) && (
-              <button onClick={back} aria-label="Zurück" style={{ flex: "none", width: 40, height: 40, borderRadius: 999, border: "1px solid var(--border-default)", background: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-strong)" }}><I name="arrow-left" size={20} /></button>
+              <button className="fn-btn" onClick={back} aria-label="Zurück" style={{ flex: "none", width: 40, height: 40, borderRadius: 999, border: "1px solid var(--border-default)", background: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-strong)" }}><I name="arrow-left" size={20} /></button>
             )}
             <a href={location.pathname} onClick={(e) => { e.preventDefault(); onClose(); }} aria-label="Zurück zur Startseite" style={{ flex: "none", display: "block", cursor: "pointer" }}>
-              <img src={L.logos.farbig} alt="Interliving Rehmann" style={{ height: 34, display: "block" }} />
+              <img className="fn-logo" src={L.logos.farbig} alt="Interliving Rehmann" style={{ height: 34, display: "block" }} />
             </a>
-            {!isThanks && <ProgressBar current={step + 1} total={totalSteps} />}
-            <button onClick={onClose} aria-label="Schließen" style={{ flex: "none", marginLeft: "auto", width: 40, height: 40, borderRadius: 999, border: "none", background: "var(--surface-sunken)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-strong)" }}><I name="x" size={22} /></button>
+            {!isThanks && <div className="fn-prog" style={{ flex: 1, minWidth: 0, display: "flex" }}><ProgressBar current={step + 1} total={totalSteps} /></div>}
+            <button className="fn-btn" onClick={onClose} aria-label="Schließen" style={{ flex: "none", marginLeft: "auto", width: 40, height: 40, borderRadius: 999, border: "none", background: "var(--surface-sunken)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-strong)" }}><I name="x" size={22} /></button>
           </div>
           {/* Google-Bewertungen — schmale Leiste, durchgehend sichtbar */}
-          <a href={L.trust.googleUrl || "#"} onClick={(e) => { if (!L.trust.googleUrl) e.preventDefault(); }} target={L.trust.googleUrl ? "_blank" : undefined} rel="noopener noreferrer"
+          <a href={L.trust.googleUrl || "#"} onClick={(e) => { if (!L.trust.googleUrl) e.preventDefault(); }} target={L.trust.googleUrl ? "_blank" : undefined} rel="noopener noreferrer" className="fn-google"
             style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8, textDecoration: "none", color: "var(--text-muted)" }}>
             <GoogleG size={16} />
             <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 14, color: "var(--text-strong)" }}>{L.trust.googleRating}</span>

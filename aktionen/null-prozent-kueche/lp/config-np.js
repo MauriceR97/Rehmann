@@ -168,8 +168,8 @@ window.LP = {
   faq: [
     { q: "Ist die 0 %-Finanzierung wirklich ohne Zinsen?", a: "Ja. Sie zahlen Ihre neue Küche in bis zu 60 Monatsraten, mit 0,00 % Sollzins und 0,00 % effektivem Jahreszins. Keine Gebühren, keine Anzahlung, kein Aufpreis. Bonität vorausgesetzt." },
     { q: "Warum ist die Aktion auf 30 Kunden begrenzt?", a: "Die 60-Monats-Finanzierung zu 0 % ist ein festes Kontingent, das wir mit unserer Partnerbank für November vereinbart haben. Zudem kann unser Planungsteam nur eine begrenzte Zahl an Küchen gleichzeitig mit voller Sorgfalt begleiten." },
-    { q: "Gilt die Aktion für jede Küche?", a: "Die Aktion gilt für alle Neuaufträge ab einem Küchenwert von 10.000 € im Aktionszeitraum. Planung, Lieferung und Montage übernimmt unser eigenes Team." },
     { q: "Bin ich mit dem Formular zu etwas verpflichtet?", a: "Nein. Die Anfrage ist kostenlos und unverbindlich. Wir rufen Sie an und vereinbaren mit Ihnen einen persönlichen Planungstermin, ganz ohne Druck." },
+    { q: "Bekomme ich den Geschirrspüler wirklich gratis?", a: "Ja. Zu Ihrer neuen Küche schenken wir Ihnen einen vollintegrierten Miele Geschirrspüler im Wert von 1.529 €. Unser Montageteam baut ihn direkt mit ein, und das Geschenk lässt sich mit der 0 %-Finanzierung kombinieren. Die genauen Bedingungen finden Sie in den Teilnahmebedingungen.³" },
     { q: "Was passiert beim Planungstermin?", a: "Ein Küchenplaner nimmt sich ca. 1,5 Stunden Zeit, plant Ihre Wunschküche in 3D und rechnet Ihnen die genaue Monatsrate aus. Bringen Sie gerne Ihre Raummaße oder Fotos mit." },
   ],
 
@@ -213,7 +213,7 @@ window.LP = {
       specs: [["Fronten", "Mattlack Schwarz, grifflos"], ["Griffe", "Griffmulden Bronze metallic"], ["Arbeitsplatte", "XTRA CERAMIC magmagrau, ca. 6 mm"], ["Maße", "ca. 180 × 240 cm"]],
       geraete: [
         { name: "Glaskeramik-Kochfeld", modell: "Gorenje ECT 643 BSC" },
-        { name: "Backofen", modell: "Gorenje BOS6737E13BG", eek: { k: "A", c: "#FFE500" } },
+        { name: "Backofen", modell: "Gorenje BOS6737E13BG", eek: { k: "A", c: "#E8DDCB" } },
         { name: "Kühlschrank", modell: "Gorenje RFI412EP1", eek: { k: "E", c: "#F5A623", ag: true } },
         { name: "Einbauspüle", modell: "Hochwertige Einbauspüle" },
       ],
@@ -227,7 +227,7 @@ window.LP = {
       specs: [["Fronten", "Lacklaminat Steingrau matt, Rahmenoptik"], ["Griffe", "Metall-Knopfgriffe Schwarz"], ["Arbeitsplatte", "Walnussoptik"], ["Maße", "ca. 420 × 335 cm"]],
       geraete: [
         { name: "Hi-Light-Kochfeld", modell: "Gorenje ECT 643 BSC" },
-        { name: "Backofen", modell: "Gorenje BOS6737E13BG", eek: { k: "A", c: "#FFE500" } },
+        { name: "Backofen", modell: "Gorenje BOS6737E13BG", eek: { k: "A", c: "#E8DDCB" } },
         { name: "Side-by-Side Kühl-/Gefrierkombination", modell: "Gorenje NRR9185EABXLWD", eek: { k: "E", c: "#F5A623", ag: true } },
         { name: "Flachschirmhaube", modell: "elica MISSYBL60D", eek: { k: "D", c: "#E30613" } },
         { name: "Einbauspüle", modell: "Edelstahl" },
@@ -242,7 +242,7 @@ window.LP = {
       specs: [["Fronten", "Mattlack Schwarzgrün + Nussbaum Kuba"], ["Griffe", "Bügelgriffe Schwarz, teils grifflos"], ["Insel", "mit Bartresen, rundum zugänglich"], ["Maße", "ca. 185 × 360 × 273 cm"]],
       geraete: [
         { name: "Induktionskochfeld mit Muldenlüfter", modell: "TermaCook ML80-STYLO-U", eek: { k: "A+", c: "#B5D334" } },
-        { name: "Backofen", modell: "AEG BD31M", eek: { k: "A", c: "#FFE500" } },
+        { name: "Backofen", modell: "AEG BD31M", eek: { k: "A", c: "#E8DDCB" } },
         { name: "Kühlschrank", modell: "AEG NSK5O88ES", eek: { k: "E", c: "#F5A623", ag: true } },
         { name: "Geschirrspüler", modell: "inklusive" },
       ],
@@ -256,7 +256,7 @@ window.LP = {
       specs: [["Fronten", "Weiß softmatt + Holzoptik Stripe Wood Crema"], ["Griffe", "Metallgriffe Schwarz matt"], ["Besonderheit", "integrierter Hochschrank"], ["Maße", "ca. 248 × 463 cm"]],
       geraete: [
         { name: "Glaskeramik-Kochfeld", modell: "Siemens ET645HE17" },
-        { name: "Backofen", modell: "Siemens HB510ABR1", eek: { k: "A", c: "#FFE500" } },
+        { name: "Backofen", modell: "Siemens HB510ABR1", eek: { k: "A", c: "#E8DDCB" } },
         { name: "Kühlschrank", modell: "Siemens KI21RNSE0", eek: { k: "E", c: "#F5A623", ag: true } },
         { name: "Flachschirmhaube", modell: "Siemens LI63LA526", eek: { k: "C", c: "#F07D00" } },
         { name: "Einbauspüle", modell: "inklusive Armatur" },
@@ -273,7 +273,7 @@ window.LP = {
         { name: "Glaskeramik-Kochfeld", modell: "beko EB9741XHL" },
         { name: "Backofen", modell: "beko BBIM173N0BMPE", eek: { k: "A+", c: "#B5D334" } },
         { name: "Kühl-/Gefrierkombination", modell: "beko BSSA210K4SN", eek: { k: "E", c: "#F5A623", ag: true } },
-        { name: "Insel-Dunsthaube", modell: "Airforce F5360S4BK", eek: { k: "A", c: "#FFE500" } },
+        { name: "Insel-Dunsthaube", modell: "Airforce F5360S4BK", eek: { k: "A", c: "#E8DDCB" } },
       ],
     },
     {
@@ -285,7 +285,7 @@ window.LP = {
       specs: [["Fronten", "Lacklaminat Grafitschwarz ultramatt"], ["Oberfläche", "Anti-Fingerprint-Beschichtung"], ["Arbeitsplatte", "Metal oxid"], ["Maße", "ca. 277 × 217 cm"]],
       geraete: [
         { name: "Glaskeramik-Kochfeld", modell: "Privileg PCTACK6042IN" },
-        { name: "Backofen", modell: "Privileg PBWK3NN5FIN", eek: { k: "A", c: "#FFE500" } },
+        { name: "Backofen", modell: "Privileg PBWK3NN5FIN", eek: { k: "A", c: "#E8DDCB" } },
         { name: "Kühlschrank", modell: "Privileg PRC12GS1", eek: { k: "F", c: "#E8501A", ag: true } },
         { name: "Dunsthaube", modell: "Privileg DGHVP83LTK/1", eek: { k: "B", c: "#F5B800" } },
         { name: "Einbauspüle", modell: "inklusive" },
@@ -300,7 +300,7 @@ window.LP = {
       specs: [["Fronten", "Hochglanz Arcticweiß"], ["Griffe", "Bügelgriffe Edelstahl, Oberschränke grifflos"], ["Arbeitsplatte", "Wildeiche-Optik rustikal"], ["Maße", "ca. 470 cm"]],
       geraete: [
         { name: "Kochfeld", modell: "Constructa CA321255" },
-        { name: "Backofen", modell: "Constructa CF1M00050", eek: { k: "A", c: "#FFE500" } },
+        { name: "Backofen", modell: "Constructa CF1M00050", eek: { k: "A", c: "#E8DDCB" } },
         { name: "Kühlschrank", modell: "Constructa CK131NSE0", eek: { k: "E", c: "#F5A623", ag: true } },
         { name: "Einbauspüle", modell: "Edelstahl" },
       ],
@@ -454,6 +454,7 @@ window.LP = {
   kleingedrucktes: [
     { titel: "1) Finanzierungshinweise", text: "Finanzierungsbeispiel: Barzahlungspreis 14.990,00 €, Gebühr 0,00 €, Anzahlung 0,00 € = Nettodarlehensbetrag 14.990,00 €, monatliche Rate 249,83 €, Laufzeit 60 Monate, Sollzins p. a. 0,00 %, effektiver Jahreszins und gebundener Sollzins 0,00 % p. a., Gesamtbetrag 14.990,00 €. Bonität vorausgesetzt. Partner ist die Cronbank AG, Hans-Strothoff-Platz 1, 63303 Dreieich. Die Angaben stellen zugleich das 2/3-Beispiel gemäß § 6a Abs. 4 PAngV dar." },
     { titel: "2) Allgemeine Hinweise", text: "Aktion limitiert auf 30 Kundinnen und Kunden, gültig für Neuaufträge vom 01.11. bis 30.11.2026. Ausgenommen bereits getätigte Aufträge. Nicht mit anderen Aktionen kombinierbar. Alle Maße sind ca.-Maße. Technische Änderungen, Druckfehler und Irrtümer vorbehalten. Abgebildete Beispielpreise inkl. Lieferung und Montage." },
+    { titel: "3) Geschirrspüler gratis", text: "Beim Kauf einer neuen Küche ab einem Kaufwert von 10.000 € erhalten Sie einen Geschirrspüler gratis dazu: Miele G 7191 SCVi 125 Edition, vollintegriert, Edelstahl (UVP 1.529 €). Keine Barauszahlung des Gegenwerts möglich. Solange der Vorrat reicht. Nicht mit anderen Aktionen kombinierbar." },
   ],
 };
 

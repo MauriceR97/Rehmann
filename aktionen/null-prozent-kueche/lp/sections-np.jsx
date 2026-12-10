@@ -27,45 +27,51 @@ function HeroNP() {
   const chips = ["0 % bis zu " + m + " Monate", "Keine Anzahlung", "Keine Gebühren", "Hochwertige & unverbindliche Küchenplanung"];
   return (
     <section className="np-h2-wrap" style={{ background: "#fff", padding: "14px var(--gutter) 56px" }}>
-      <div className="np-h2" style={{ position: "relative", maxWidth: 1320, margin: "0 auto", borderRadius: 28, overflow: "hidden", minHeight: 660, background: "#1B2B3D", display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)" }}>
-        <div className="np-h2-img" style={{ position: "relative", gridColumn: 2, gridRow: 1, minHeight: 660, marginLeft: "-22%" }}>
-          <img src="lp/assets/hero-np-0.webp" alt="Paar in neuer Küche mit großer roter Null" fetchpriority="high" decoding="async" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "58% 50%", display: "block" }} />
-          <div className="np-h2-edge" aria-hidden="true" style={{ position: "absolute", top: 0, bottom: 0, left: 0, width: "100%", background: "linear-gradient(90deg, #1B2B3D 0%, rgba(27,43,61,0.86) 10%, rgba(27,43,61,0.66) 22%, rgba(27,43,61,0.46) 36%, rgba(27,43,61,0.28) 52%, rgba(27,43,61,0.14) 68%, rgba(27,43,61,0.05) 84%, rgba(27,43,61,0) 100%)" }} />
+      <div className="np-h2" style={{ position: "relative", maxWidth: 1320, margin: "0 auto", borderRadius: 28, overflow: "hidden", minHeight: 660, background: "#334A55", display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)" }}>
+        <div className="np-h2-img" style={{ position: "relative", gridColumn: 2, gridRow: 1, minHeight: 660, marginLeft: "-46%" }}>
+          <picture><source media="(max-width: 620px)" srcSet="lp/assets/hero-np-mobile5.webp" /><source media="(min-width: 1280px)" srcSet="lp/assets/hero-np-desk3.webp" /><img src="lp/assets/hero-np-desktop.webp" alt="0 % Finanzierung bis zu 60 Monate plus gratis Geschirrspüler" fetchpriority="high" decoding="async" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "100% 50%", display: "block" }} /></picture>
+          <a href="#geschenk" className="np-gs-mob" aria-label="Gratis Geschirrspüler: mehr erfahren" style={{ display: "none", position: "absolute", zIndex: 6, right: 8, bottom: -96, width: 188 }}>
+            <span aria-hidden="true" className="np-gs-glow" style={{ position: "absolute", left: "8%", top: "6%", width: "84%", height: "84%", borderRadius: "50%", background: "radial-gradient(circle, rgba(232,221,203,0.55) 0%, rgba(232,221,203,0.22) 45%, rgba(232,221,203,0) 72%)", filter: "blur(6px)", zIndex: -1 }} />
+            <img src="lp/assets/gs-button.png" alt="Gratis Geschirrspüler" style={{ position: "relative", width: "100%", height: "auto", display: "block", filter: "drop-shadow(0 10px 18px rgba(0,0,0,0.35))" }} />
+          </a>
+          <a href="#angebot" className="np-0-mob" aria-label="0 % Finanzierung bis zu 60 Monate" style={{ display: "none", position: "absolute", zIndex: 6, left: 10, top: 10, width: 112 }}>
+            <img src="lp/assets/np-badge-0.png" alt="0 % Finanzierung bis zu 60 Monate" style={{ width: "100%", height: "auto", display: "block", filter: "drop-shadow(0 8px 14px rgba(0,0,0,0.3))" }} />
+          </a>
+          <div className="np-h2-edge" aria-hidden="true" style={{ position: "absolute", top: 0, bottom: 0, left: 0, width: "100%", background: "linear-gradient(90deg, #334A55 0%, rgba(51,74,85,0.86) 10%, rgba(51,74,85,0.66) 22%, rgba(51,74,85,0.46) 36%, rgba(51,74,85,0.28) 52%, rgba(51,74,85,0.14) 68%, rgba(51,74,85,0.05) 84%, rgba(51,74,85,0) 100%)" }} />
         </div>
                 
         <div className="np-h2-main" style={{ gridColumn: 1, gridRow: 1, alignSelf: "center", position: "relative", padding: "70px 60px 64px", maxWidth: 640, color: "#fff" }}>
           
-          <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 800, textTransform: "uppercase", lineHeight: 0.96, fontSize: "clamp(42px, 5.6vw, 78px)", letterSpacing: "-0.01em", color: "#fff", margin: "0 0 22px" }}>
-            Ihre Traumküche<br />für <span style={{ color: "#FFE500" }}>0 % Zinsen</span>
+          <div className="np-deadline" style={{ display: "inline-block", margin: "0 0 16px", padding: "7px 14px", background: "#fff", color: "#E30613", borderRadius: 0, fontSize: 14, fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase" }}>Aktion gilt bis 31.12.2026</div>
+          <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 800, textTransform: "uppercase", lineHeight: 0.96, fontSize: "clamp(40px, 4.6vw, 66px)", letterSpacing: "-0.01em", color: "#fff", margin: "0 0 22px" }}>
+            Ihre Traumküche<br />für <span className="np-h1-accent" style={{ color: "#E8DDCB" }}>0 % Zinsen</span>
           </h1>
-          <p style={{ fontSize: 18, lineHeight: 1.62, color: "rgba(255,255,255,0.88)", margin: "0 0 34px", maxWidth: 540 }}>Endlich die Küche, die Sie sich schon lange wünschen, bequem in bis zu {m} Monatsraten, ganz ohne Zinsen und Anzahlung. Ihr Erspartes bleibt, wo es ist.</p>
-          <ul className="np-h-check" style={{ display: "none", listStyle: "none", padding: 0, margin: "0 0 28px", gap: 10, flexDirection: "column" }}>
+          <p className="np-h-lead" style={{ fontSize: 18, fontWeight: 300, lineHeight: 1.62, color: "rgba(255,255,255,0.9)", margin: "0 0 22px", maxWidth: 540 }}>Endlich die Küche, die Sie sich schon lange wünschen, bequem in bis zu {m} Monatsraten, ganz ohne Zinsen und Anzahlung. <span style={{ color: "#fff", fontWeight: 400 }}>Und den Geschirrspüler schenken wir Ihnen dazu.</span></p>
+          <ul className="np-h-check" style={{ display: "none", listStyle: "none", padding: 0, margin: "0 0 26px", flexDirection: "column", maxWidth: 460, borderTop: "1px solid rgba(255,255,255,0.18)" }}>
             {[
-              { t: <span><b style={{ color: "#FFE500" }}>0 %</b> bis zu {m} Monate</span>, big: true },
-              { t: "Keine Anzahlung" },
-              { t: "Keine Gebühren" },
-              { t: "Bis zu " + Math.round(npZinsen(29990, m, L.aktion.vergleichZins || 7.9)).toLocaleString("de-DE") + " € Zinsen sparen*" },
-            ].map((p, i) => (
-              <li key={i} style={{ display: "flex", alignItems: "center", gap: 11, fontSize: p.big ? 19 : 16.5, fontWeight: p.big ? 800 : 600, color: "#fff", lineHeight: 1.3 }}>
-                <span style={{ flex: "none", width: 22, height: 22, borderRadius: 999, background: "#FFE500", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><I name="check" size={14} color="#1B2B3D" stroke={3.2} /></span>
-                {p.t}
+              <span><b style={{ fontWeight: 600 }}>0 %</b> bis zu {m} Monate</span>,
+              "Keine Anzahlung",
+              "Keine Gebühren",
+              <span><b style={{ fontWeight: 600 }}>+ Geschirrspüler gratis</b> zur neuen Küche</span>,
+            ].map((t, i) => (
+              <li key={i} style={{ display: "flex", alignItems: "center", gap: 12, padding: "11px 0", borderBottom: "1px solid rgba(255,255,255,0.18)", fontSize: 16.5, fontWeight: 400, color: "#fff", lineHeight: 1.3 }}>
+                <I name="check" size={17} color="#E8DDCB" stroke={2} />
+                {t}
               </li>
             ))}
           </ul>
-          <div className="np-h2-ctas" style={{ display: "flex", alignItems: "stretch", gap: 12, flexWrap: "nowrap" }}>
+          <div className="np-h2-ctas" style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "nowrap" }}>
             <CTA size="lg">{window.npCta(true)}</CTA>
           </div>
-          <a href={tr.googleUrl || "#"} onClick={(e) => { if (!tr.googleUrl) e.preventDefault(); }} target={tr.googleUrl ? "_blank" : undefined} rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 14, marginTop: 18, textDecoration: "none" }}>
-            <span style={{ flex: "none", width: 46, height: 46, borderRadius: 999, background: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 18px rgba(0,0,0,0.25)" }}><GoogleG size={24} /></span>
-            <span className="np-h-rating" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "nowrap", whiteSpace: "nowrap" }}>
-              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 24, lineHeight: 1, color: "#fff" }}>{tr.googleRating || "4,8"}</span>
-              <Stars size={17} />
-              <span style={{ fontSize: 14, color: "#fff" }}>aus {tr.googleCount || "131"} Google-Bewertungen</span>
-            </span>
+          <a className="np-h-google" href={tr.googleUrl || "#"} onClick={(e) => { if (!tr.googleUrl) e.preventDefault(); }} target={tr.googleUrl ? "_blank" : undefined} rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 12, maxWidth: 460, textDecoration: "none", whiteSpace: "nowrap" }}>
+            <span style={{ flex: "none", display: "inline-flex", alignItems: "center" }}><GoogleG size={19} /></span>
+            <span style={{ fontSize: 15, fontWeight: 600, color: "#fff" }}>{tr.googleRating || "4,8"}</span>
+            <Stars size={14} />
+            <span aria-hidden="true" style={{ width: 1, height: 14, background: "rgba(255,255,255,0.3)" }} />
+            <span style={{ fontSize: 13, fontWeight: 300, color: "rgba(255,255,255,0.82)" }}>{tr.googleCount || "131"} Google-Bewertungen</span>
           </a>
         </div>
 
-        
         <div className="np-pills" aria-label="Ihre Vorteile">
           {[
             { t: "0 % bis zu " + m + " Monate", i: "badge-percent", pos: { top: "9%", left: "50%" }, r: -4, big: true },
@@ -73,8 +79,8 @@ function HeroNP() {
             { t: "Keine Gebühren", i: "ban", pos: { top: "47%", right: "2.5%" }, r: -3 },
             { t: "Bis zu " + Math.round(npZinsen(29990, m, L.aktion.vergleichZins || 7.9)).toLocaleString("de-DE") + " € Zinsen sparen*", i: "piggy-bank", pos: { bottom: "6%", right: "4%" }, r: -2, dark: true },
           ].map((p) => (
-            <span key={p.t} className={"np-pill" + (p.big ? " np-pill-big" : "") + (p.dark ? " np-pill-dark" : "")} style={Object.assign({ position: "absolute", zIndex: 4, display: "inline-flex", alignItems: "center", gap: 9, padding: p.big ? "14px 26px 14px 14px" : "9px 16px 9px 9px", borderRadius: 999, background: p.dark ? "#fff" : "#FFE500", color: "#1B2B3D", fontWeight: 800, fontSize: p.big ? 21 : 14.5, whiteSpace: "nowrap", boxShadow: "0 12px 30px rgba(0,0,0,0.28)", transform: "rotate(" + p.r + "deg)" }, p.pos)}>
-              <span style={{ flex: "none", width: p.big ? 40 : 28, height: p.big ? 40 : 28, borderRadius: 999, background: p.dark ? "#FFE500" : "#1B2B3D", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><I name={p.i} size={p.big ? 21 : 15} color={p.dark ? "#1B2B3D" : "#FFE500"} stroke={2.4} /></span>{p.t}
+            <span key={p.t} className={"np-pill" + (p.big ? " np-pill-big" : "") + (p.dark ? " np-pill-dark" : "")} style={Object.assign({ position: "absolute", zIndex: 4, display: "inline-flex", alignItems: "center", gap: 9, padding: p.big ? "14px 26px 14px 14px" : "9px 16px 9px 9px", borderRadius: 999, background: p.dark ? "#fff" : "#E8DDCB", color: "#334A55", fontWeight: 800, fontSize: p.big ? 21 : 14.5, whiteSpace: "nowrap", boxShadow: "0 12px 30px rgba(0,0,0,0.28)", transform: "rotate(" + p.r + "deg)" }, p.pos)}>
+              <span style={{ flex: "none", width: p.big ? 40 : 28, height: p.big ? 40 : 28, borderRadius: 999, background: p.dark ? "#E8DDCB" : "#334A55", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><I name={p.i} size={p.big ? 21 : 15} color={p.dark ? "#334A55" : "#E8DDCB"} stroke={2.4} /></span>{p.t}
             </span>
           ))}
         </div>
@@ -92,9 +98,9 @@ function FahrplanNP() {
     { t: "Lieferung nach Wunsch", s: "Gerne auch erst 2027, ohne Aufpreis" },
   ];
   return (
-    <div style={{ position: "relative", zIndex: 5, padding: "72px 0", background: "linear-gradient(rgba(27,43,61,0.55), rgba(27,43,61,0.72)), url(https://onecdn.io/media/381aefc2-aeb1-415a-88af-15d0b2a7ec61/full) center/cover no-repeat" }}>
+    <div style={{ position: "relative", zIndex: 5, padding: "72px 0", background: "linear-gradient(rgba(51,74,85,0.55), rgba(51,74,85,0.72)), url(https://onecdn.io/media/381aefc2-aeb1-415a-88af-15d0b2a7ec61/full) center/cover no-repeat" }}>
       <div className="np-plan" style={{ maxWidth: 980, margin: "0 auto", padding: "0 var(--gutter)" }}>
-        <div style={{ background: "#fff", borderRadius: 22, boxShadow: "0 22px 60px rgba(27,43,61,0.16)", padding: "34px 40px 36px", textAlign: "center" }}>
+        <div style={{ background: "#fff", borderRadius: 22, boxShadow: "0 22px 60px rgba(51,74,85,0.16)", padding: "34px 40px 36px", textAlign: "center" }}>
           <div style={{ fontWeight: 800, fontSize: 13, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--reh-red)" }}>Konditionen jetzt sichern</div>
           <h2 style={{ fontSize: 32, margin: "8px 0 20px", color: "#1B2B3D" }}>Jetzt planen. Liefern lassen, wann es passt.</h2>
           <div className="np-plan-facts" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 10, margin: "0 0 30px" }}>
@@ -111,7 +117,7 @@ function FahrplanNP() {
             </div>
             {steps.map((st, i) => (
               <div key={st.t} style={{ position: "relative" }}>
-                <div style={{ width: 46, height: 46, borderRadius: 999, margin: "0 auto 14px", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 19, background: i === 0 ? "var(--reh-red)" : "#fff", color: i === 0 ? "#fff" : "#1B2B3D", border: i === 0 ? "none" : "2px solid var(--border-subtle)", boxShadow: i === 0 ? "0 0 0 6px rgba(227,6,19,0.14)" : "none" }}>{i + 1}</div>
+                <div style={{ width: 46, height: 46, borderRadius: 999, margin: "0 auto 14px", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 19, background: i === 0 ? "var(--reh-red)" : "#fff", color: i === 0 ? "#fff" : "#334A55", border: i === 0 ? "none" : "2px solid var(--border-subtle)", boxShadow: i === 0 ? "0 0 0 6px rgba(227,6,19,0.14)" : "none" }}>{i + 1}</div>
                 <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 18.5, color: "#1B2B3D" }}>{st.t}</div>
                 <div style={{ fontSize: 15, color: "var(--text-muted)", marginTop: 4 }}>{st.s}</div>
               </div>
@@ -137,7 +143,7 @@ function BeratungNP() {
       <div className="np-hero np-ber" style={{ position: "relative", maxWidth: 1200, margin: "0 auto", padding: "100px var(--gutter)", display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 60, alignItems: "center" }}>
         <div style={{ position: "relative", display: "flex", justifyContent: "center" }}>
           {img && <img src={img} alt={t.name || "Küchenberater"} loading="lazy" style={{ width: "min(400px, 100%)", aspectRatio: "4/5", objectFit: "cover", borderRadius: "48% 52% 44% 56% / 52% 44% 56% 48%", border: "10px solid #fff", boxShadow: "0 30px 70px rgba(27,43,61,0.3)", display: "block" }} />}
-          {t.name && <div style={{ position: "absolute", bottom: 18, left: "50%", transform: "translateX(-50%)", background: "#fff", borderRadius: 999, padding: "10px 20px", boxShadow: "0 12px 30px rgba(27,43,61,0.2)", textAlign: "center", whiteSpace: "nowrap" }}>
+          {t.name && <div style={{ position: "absolute", bottom: 18, left: "50%", transform: "translateX(-50%)", background: "#fff", borderRadius: 999, padding: "10px 20px", boxShadow: "0 12px 30px rgba(51,74,85,0.2)", textAlign: "center", whiteSpace: "nowrap" }}>
             <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 17, color: "#1B2B3D" }}>{t.name}</div>
             {t.rolle && <div style={{ fontSize: 13, color: "var(--text-muted)" }}>{t.rolle}</div>}
           </div>}
@@ -148,7 +154,7 @@ function BeratungNP() {
           <p style={{ fontSize: 18, lineHeight: 1.6, color: "#4A5560", margin: "0 0 22px", maxWidth: 500 }}>Kein Online-Konfigurator, sondern unser Küchenteam in Velbert: Wir planen mit Ihnen in 3D, messen bei Ihnen zu Hause auf und montieren mit eigenen Monteuren.</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 12, margin: "0 0 28px" }}>
             {["Kostenlose Küchenplanung im Möbelhaus", "Aufmaß bei Ihnen zu Hause", "Montage durch unser eigenes Team"].map((x) => (
-              <div key={x} style={{ display: "flex", alignItems: "center", gap: 12, fontWeight: 700, fontSize: 17, color: "#1B2B3D" }}><span style={{ width: 28, height: 28, borderRadius: 999, background: "var(--reh-red)", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none" }}><I name="check" size={16} color="#fff" stroke={3.2} /></span>{x}</div>
+              <div key={x} style={{ display: "flex", alignItems: "center", gap: 12, fontWeight: 700, fontSize: 17, color: "#334A55" }}><span style={{ width: 28, height: 28, borderRadius: 999, background: "var(--reh-red)", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none" }}><I name="check" size={16} color="#fff" stroke={3.2} /></span>{x}</div>
             ))}
           </div>
           <CTA size="lg">{window.npCta(true)}</CTA>
@@ -163,17 +169,17 @@ function Kontingent() {
   const frei = L.aktion.plaetzeFrei, ges = L.aktion.plaetzeGesamt;
   const r = 118, C = 2 * Math.PI * r, anteil = frei / ges;
   return (
-    <section style={{ background: "#1B2B3D", color: "#fff" }}>
+    <section style={{ background: "#334A55", color: "#fff" }}>
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "84px var(--gutter)", textAlign: "center" }}>
         <Reveal>
           <div style={{ position: "relative", width: 272, height: 272, margin: "0 auto" }}>
             <svg width="272" height="272" viewBox="0 0 272 272" aria-hidden="true" style={{ transform: "rotate(-90deg)" }}>
               <circle cx="136" cy="136" r={r} fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="16" />
-              <circle cx="136" cy="136" r={r} fill="none" stroke="#FFE500" strokeWidth="16" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - anteil)} />
+              <circle cx="136" cy="136" r={r} fill="none" stroke="#E8DDCB" strokeWidth="16" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - anteil)} />
             </svg>
             <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
               <div style={{ fontWeight: 700, fontSize: 18 }}>Noch</div>
-              <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 104, lineHeight: 0.92, color: "#FFE500" }}>{frei}</div>
+              <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 104, lineHeight: 0.92, color: "#E8DDCB" }}>{frei}</div>
               <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 21 }}>Plätze frei</div>
               <div style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", marginTop: 4, maxWidth: 150, textAlign: "center" }}>von {ges}</div>
             </div>
@@ -203,13 +209,13 @@ function ProblemNP() {
     { i: "landmark", t: "Ratenkredit", s: "ca. " + fmt(z, 1) + " % Zinsen*", rot: 4, hot: true },
   ];
   return (
-    <section style={{ position: "relative", background: "#1B2B3D", color: "#fff", overflow: "hidden" }}>
+    <section className="np-prob-sec" style={{ position: "relative", background: "#334A55", color: "#fff", overflow: "hidden" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "url(https://onecdn.io/media/1dcd436b-afe6-4cb3-b2e8-c3e5be13fe5c/full) center/cover no-repeat", opacity: 0.22 }} />
-      <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(27,43,61,0.55) 0%, rgba(27,43,61,0.82) 55%, #1B2B3D 100%)" }} />
-      <div style={{ position: "relative", maxWidth: 1140, margin: "0 auto", padding: "96px var(--gutter) 90px" }}>
+      <div aria-hidden="true" className="np-prob-fade" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(51,74,85,0.55) 0%, rgba(51,74,85,0.82) 55%, #334A55 100%)" }} />
+      <div className="np-prob-in" style={{ position: "relative", maxWidth: 1140, margin: "0 auto", padding: "96px var(--gutter) 90px" }}>
         <Reveal style={{ textAlign: "center", marginBottom: 54 }}>
-          <Eyebrow color="#FFE500">Kennen Sie das?</Eyebrow>
-          <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, textTransform: "uppercase", fontSize: "clamp(36px, 4.6vw, 58px)", lineHeight: 0.98, color: "#fff", margin: "14px 0 18px" }}>Alles wird teurer.<br /><span style={{ color: "#FFE500" }}>Ihre neue Küche nicht.</span></h2>
+          <Eyebrow color="#E8DDCB">Kennen Sie das?</Eyebrow>
+          <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, textTransform: "uppercase", fontSize: "clamp(36px, 4.6vw, 58px)", lineHeight: 0.98, color: "#fff", margin: "14px 0 18px" }}>Alles wird teurer.<br /><span style={{ color: "#E8DDCB" }}>Ihre neue Küche nicht.</span></h2>
           <p style={{ fontSize: 19, lineHeight: 1.6, color: "rgba(255,255,255,0.82)", maxWidth: 660, margin: "0 auto" }}>Tanken, Strom, Wocheneinkauf, gefühlt steigt jeden Monat etwas. Und wer seine Küche über die Bank finanziert, zahlt oft noch einmal Tausende Euro Zinsen obendrauf.</p>
         </Reveal>
 
@@ -218,12 +224,12 @@ function ProblemNP() {
             <Reveal key={t.t} delay={n * 80}>
               <div style={{ position: "relative", paddingTop: 26 }}>
                 <div aria-hidden="true" style={{ position: "absolute", top: 0, left: "50%", width: 2, height: 30, background: "rgba(255,255,255,0.35)" }} />
-                <div style={{ position: "relative", transform: "rotate(" + t.rot + "deg)", background: t.hot ? "var(--reh-red)" : "#fff", color: t.hot ? "#fff" : "#1B2B3D", borderRadius: 16, padding: "30px 18px 22px", textAlign: "center", boxShadow: "0 18px 40px rgba(0,0,0,0.3)" }}>
-                  <span aria-hidden="true" style={{ position: "absolute", top: 10, left: "50%", transform: "translateX(-50%)", width: 12, height: 12, borderRadius: 999, background: "#1B2B3D", boxShadow: "inset 0 0 0 3px " + (t.hot ? "var(--reh-red)" : "#fff") }} />
-                  <span style={{ width: 52, height: 52, borderRadius: 999, background: t.hot ? "rgba(255,255,255,0.16)" : "#F4F6F9", display: "inline-flex", alignItems: "center", justifyContent: "center", marginTop: 6 }}><I name={t.i} size={26} color={t.hot ? "#fff" : "#1B2B3D"} stroke={2} /></span>
+                <div style={{ position: "relative", transform: "rotate(" + t.rot + "deg)", background: t.hot ? "var(--reh-red)" : "#fff", color: t.hot ? "#fff" : "#334A55", borderRadius: 16, padding: "30px 18px 22px", textAlign: "center", boxShadow: "0 18px 40px rgba(0,0,0,0.3)" }}>
+                  <span aria-hidden="true" style={{ position: "absolute", top: 10, left: "50%", transform: "translateX(-50%)", width: 12, height: 12, borderRadius: 999, background: "#334A55", boxShadow: "inset 0 0 0 3px " + (t.hot ? "var(--reh-red)" : "#fff") }} />
+                  <span style={{ width: 52, height: 52, borderRadius: 999, background: t.hot ? "rgba(255,255,255,0.16)" : "#F4F6F9", display: "inline-flex", alignItems: "center", justifyContent: "center", marginTop: 6 }}><I name={t.i} size={26} color={t.hot ? "#fff" : "#334A55"} stroke={2} /></span>
                   <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 21, margin: "12px 0 4px" }}>{t.t}</div>
                   <div style={{ fontSize: 14.5, lineHeight: 1.4, opacity: t.hot ? 0.92 : 0.7, minHeight: 40 }}>{t.s}</div>
-                  <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 12, background: t.hot ? "#FFE500" : "rgba(227,6,19,0.1)", color: t.hot ? "#1B2B3D" : "var(--reh-red)", borderRadius: 999, padding: "6px 12px", fontWeight: 800, fontSize: 13.5, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                  <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 12, background: t.hot ? "#E8DDCB" : "rgba(227,6,19,0.1)", color: t.hot ? "#334A55" : "var(--reh-red)", borderRadius: 999, padding: "6px 12px", fontWeight: 800, fontSize: 13.5, textTransform: "uppercase", letterSpacing: "0.04em" }}>
                     <I name="trending-up" size={15} color={t.hot ? "#1B2B3D" : "var(--reh-red)"} stroke={2.8} />{t.hot ? "≈ " + fmt(zins, 0) + " €" : "teurer"}
                   </div>
                 </div>
@@ -234,9 +240,9 @@ function ProblemNP() {
 
         <Reveal>
           <div style={{ display: "flex", justifyContent: "center", margin: "46px 0 26px" }}>
-            <span style={{ width: 54, height: 54, borderRadius: 999, background: "#FFE500", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 10px 28px rgba(255,229,0,0.35)" }}><I name="arrow-down" size={26} color="#1B2B3D" stroke={3} /></span>
+            <span style={{ width: 54, height: 54, borderRadius: 999, background: "#E8DDCB", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 10px 28px rgba(232,221,203,0.35)" }}><I name="arrow-down" size={26} color="#334A55" stroke={3} /></span>
           </div>
-          <div className="np-prob-pivot" style={{ maxWidth: 880, margin: "0 auto", background: "#fff", color: "#1B2B3D", borderRadius: 24, padding: "30px 34px", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto minmax(0,1fr)", alignItems: "center", gap: 26, boxShadow: "0 26px 60px rgba(0,0,0,0.3)" }}>
+          <div className="np-prob-pivot" style={{ maxWidth: 880, margin: "0 auto", background: "#fff", color: "#334A55", borderRadius: 24, padding: "30px 34px", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto minmax(0,1fr)", alignItems: "center", gap: 26, boxShadow: "0 26px 60px rgba(0,0,0,0.3)" }}>
             <div>
               <div style={{ fontWeight: 800, fontSize: 12.5, letterSpacing: "0.14em", textTransform: "uppercase", color: "#8A94A3" }}>Küche für {fmt(P, 0)} € · Bankkredit</div>
               <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 40, lineHeight: 1.05, color: "#8A94A3", textDecoration: "line-through", textDecorationColor: "var(--reh-red)", textDecorationThickness: 4 }}>{fmt(zins, 0)} € Zinsen*</div>
@@ -275,7 +281,7 @@ function StatsNP() {
       <div className="np-stats" style={{ maxWidth: 1100, margin: "0 auto", background: "#F4F6F9", borderRadius: 22, padding: "26px 30px", display: "grid", gridTemplateColumns: "repeat(4, minmax(0,1fr))", gap: 10 }}>
         {items.map((it, n) => (
           <div key={it.s} style={{ display: "flex", alignItems: "center", gap: 14, padding: "6px 10px", borderLeft: n ? "1px solid #DDE3EA" : "none" }} className="np-stat">
-            <span style={{ flex: "none", width: 52, height: 52, borderRadius: 999, background: n % 2 ? "#1B2B3D" : "var(--reh-red)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><I name={it.i} size={24} color="#fff" stroke={2.2} /></span>
+            <span style={{ flex: "none", width: 52, height: 52, borderRadius: 999, background: n % 2 ? "#334A55" : "var(--reh-red)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><I name={it.i} size={24} color="#fff" stroke={2.2} /></span>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 30, lineHeight: 1, color: "#1B2B3D" }}>{it.big}</div>
               {it.stars && <div style={{ color: "#F5B301", fontSize: 13, letterSpacing: 1, lineHeight: 1, marginTop: 4 }}>★★★★★</div>}
@@ -285,6 +291,47 @@ function StatsNP() {
         ))}
       </div>
     </div>
+  );
+}
+
+// Geschenk: Geschirrspüler gratis zur neuen Küche
+function GeschenkNP() {
+  const L = window.LP;
+  const m = L.aktion.finanzierungMonate;
+  const punkte = ["Beim Kauf Ihrer neuen Küche inklusive", "Fachgerecht eingebaut von unserem Montageteam", "Zusätzlich zur 0 %‑Finanzierung bis zu " + m + " Monate"];
+  return (
+    <section id="geschenk" style={{ background: "#fff", padding: "84px var(--gutter)" }}>
+      <div className="np-gift" style={{ maxWidth: 1160, margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.05fr)", gap: 48, alignItems: "center", background: "#334A55", borderRadius: 28, padding: "40px 48px", position: "relative", overflow: "hidden" }}>
+        <span aria-hidden="true" style={{ position: "absolute", left: -40, bottom: -70, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 260, lineHeight: 1, color: "rgba(255,255,255,0.04)", pointerEvents: "none" }}>GRATIS</span>
+        <div className="np-gift-head-m" style={{ display: "none", position: "relative", color: "#fff", textAlign: "center" }}><div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#E8DDCB", color: "#334A55", borderRadius: 999, padding: "7px 14px", fontWeight: 800, fontSize: 13, letterSpacing: "0.06em", textTransform: "uppercase" }}><I name="gift" size={15} color="#334A55" stroke={2.6} />Ihr Geschenk</div>
+          <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, textTransform: "uppercase", fontSize: "clamp(32px, 4vw, 50px)", lineHeight: 1, margin: "14px 0 0", color: "#fff" }}>Neue Küche kaufen,<br /><span style={{ color: "#E8DDCB" }}>Geschirrspüler geschenkt.<sup style={{ fontSize: "0.4em", verticalAlign: "super", marginLeft: 2 }}>3</sup></span></h2></div>
+        <Reveal style={{ position: "relative" }}>
+          <div style={{ position: "relative", aspectRatio: "1 / 1", maxWidth: 440, margin: "0 auto", borderRadius: 24, background: "radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F4F3F1 62%, #E9E5DF 100%)" }}>
+            <img src="lp/assets/geschirrspueler-geschenk.png" alt="Geschirrspüler mit roter Schleife als Geschenk" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} />
+            <span style={{ position: "absolute", top: 18, right: 18, width: 104, height: 104, borderRadius: 999, background: "var(--reh-red)", color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: "rotate(8deg)", boxShadow: "0 14px 30px rgba(227,6,19,0.35)", textAlign: "center" }}>
+              <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 25, lineHeight: 1, letterSpacing: "0.01em" }}>GRATIS</span>
+              <span style={{ fontSize: 11.5, fontWeight: 700, marginTop: 4, lineHeight: 1.2 }}>zur neuen<br />Küche</span>
+            </span>
+          </div>
+          <div style={{ marginTop: 12, textAlign: "center", fontSize: 13, lineHeight: 1.45, color: "rgba(255,255,255,0.7)" }}>
+            Miele G 7191 SCVi 125 Edition, vollintegriert, Edelstahl, UVP 1.529 €³
+          </div>
+        </Reveal>
+        <Reveal delay={90} style={{ position: "relative", color: "#fff" }}>
+          <div className="np-gift-head-d"><div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#E8DDCB", color: "#334A55", borderRadius: 999, padding: "7px 14px", fontWeight: 800, fontSize: 13, letterSpacing: "0.06em", textTransform: "uppercase" }}><I name="gift" size={15} color="#334A55" stroke={2.6} />Ihr Geschenk</div>
+          <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, textTransform: "uppercase", fontSize: "clamp(32px, 4vw, 50px)", lineHeight: 1, margin: "18px 0 16px", color: "#fff" }}>Neue Küche kaufen,<br /><span style={{ color: "#E8DDCB" }}>Geschirrspüler geschenkt.<sup style={{ fontSize: "0.4em", verticalAlign: "super", marginLeft: 2 }}>3</sup></span></h2></div>
+          <p style={{ fontSize: 18, lineHeight: 1.6, color: "rgba(255,255,255,0.82)", margin: "0 0 22px", maxWidth: 520 }}>Zu Ihrer neuen Küche schenken wir Ihnen einen Geschirrspüler dazu. Damit ist Ihre Küche vom ersten Tag an komplett, und Sie sparen sich eine weitere Anschaffung.</p>
+          <ul style={{ listStyle: "none", padding: 0, margin: "0 0 28px", display: "flex", flexDirection: "column", gap: 11 }}>
+            {punkte.map((t) => (
+              <li key={t} style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 16.5, fontWeight: 600, color: "#fff" }}>
+                <span style={{ width: 26, height: 26, borderRadius: 999, background: "#E8DDCB", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none" }}><I name="check" size={15} color="#334A55" stroke={3.2} /></span>{t}
+              </li>
+            ))}
+          </ul>
+          <CTA size="lg">{window.npCta()}</CTA>
+        </Reveal>
+      </div>
+    </section>
   );
 }
 
@@ -310,16 +357,16 @@ function Angebot() {
         <div className="np-angebot" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)", gap: 22, alignItems: "stretch" }}>
           {cards.map((c, n) => (
             <Reveal key={c.t} delay={n * 90}>
-              <div style={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", borderRadius: 24, padding: c.hero ? "34px 32px 30px" : "30px 28px 28px", background: c.hero ? "#1B2B3D" : "#fff", color: c.hero ? "#fff" : "#1B2B3D", border: c.hero ? "none" : "2px solid #1B2B3D", boxShadow: c.hero ? "0 26px 60px rgba(27,43,61,0.28)" : "none", overflow: "hidden" }}>
+              <div style={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", borderRadius: 24, padding: c.hero ? "34px 32px 30px" : "30px 28px 28px", background: c.hero ? "#334A55" : "#fff", color: c.hero ? "#fff" : "#334A55", border: c.hero ? "none" : "2px solid #334A55", boxShadow: c.hero ? "0 26px 60px rgba(51,74,85,0.28)" : "none", overflow: "hidden" }}>
                 <span aria-hidden="true" style={{ position: "absolute", right: -18, bottom: -30, fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 150, lineHeight: 1, whiteSpace: "nowrap", color: c.hero ? "rgba(255,255,255,0.05)" : "rgba(27,43,61,0.05)", pointerEvents: "none" }}>{c.big}</span>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-                  <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: c.hero ? 86 : 72, lineHeight: 0.9, letterSpacing: "-0.03em", color: c.hero ? "#FFE500" : "var(--reh-red)" }}>{c.big}</span>
-                  <span style={{ width: 48, height: 48, borderRadius: 999, background: c.hero ? "rgba(255,255,255,0.1)" : "#F4F3F1", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none" }}><I name={c.i} size={23} color={c.hero ? "#fff" : "#1B2B3D"} stroke={2} /></span>
+                  <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: c.hero ? 86 : 72, lineHeight: 0.9, letterSpacing: "-0.03em", color: c.hero ? "#E8DDCB" : "var(--reh-red)" }}>{c.big}</span>
+                  <span style={{ width: 48, height: 48, borderRadius: 999, background: c.hero ? "rgba(255,255,255,0.1)" : "#F4F3F1", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none" }}><I name={c.i} size={23} color={c.hero ? "#fff" : "#334A55"} stroke={2} /></span>
                 </div>
                 <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, textTransform: "uppercase", fontSize: 22, lineHeight: 1.1, margin: "18px 0 10px" }}>{c.t}</div>
                 <p style={{ fontSize: 16.5, lineHeight: 1.6, color: c.hero ? "rgba(255,255,255,0.82)" : "var(--text-body)", margin: "0 0 22px", position: "relative" }}>{c.s}</p>
                 <div style={{ marginTop: "auto", position: "relative" }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8, borderRadius: 999, padding: "8px 13px", fontWeight: 800, fontSize: 13.5, whiteSpace: "nowrap", background: c.hero ? "#FFE500" : "#fff", color: "#1B2B3D", border: c.hero ? "none" : "1.5px solid rgba(27,43,61,0.12)" }}><I name="check" size={15} color={c.hero ? "#1B2B3D" : "var(--reh-red)"} stroke={3.2} />{c.chip}</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8, borderRadius: 999, padding: "8px 13px", fontWeight: 800, fontSize: 13.5, whiteSpace: "nowrap", background: c.hero ? "#E8DDCB" : "#fff", color: "#334A55", border: c.hero ? "none" : "1.5px solid rgba(51,74,85,0.12)" }}><I name="check" size={15} color={c.hero ? "#334A55" : "var(--reh-red)"} stroke={3.2} />{c.chip}</span>
                 </div>
               </div>
             </Reveal>
@@ -352,7 +399,7 @@ function VergleichNP() {
     { l: "Ansprechpartner", a: "Bank-Hotline", b: "persönlich in Velbert" },
   ];
   const X = () => <span style={{ flex: "none", width: 22, height: 22, borderRadius: 999, background: "#E4E7EC", display: "inline-flex", alignItems: "center", justifyContent: "center", color: "#8A94A3", fontWeight: 800, fontSize: 13 }}>✕</span>;
-  const OK = () => <span style={{ flex: "none", width: 22, height: 22, borderRadius: 999, background: "#FFE500", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><I name="check" size={13} color="#1B2B3D" stroke={3.4} /></span>;
+  const OK = () => <span style={{ flex: "none", width: 22, height: 22, borderRadius: 999, background: "#E8DDCB", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><I name="check" size={13} color="#334A55" stroke={3.4} /></span>;
   return (
     <Section bg="#fff" id="vergleich">
       <Reveal style={{ textAlign: "center", marginBottom: 44 }}>
@@ -372,9 +419,9 @@ function VergleichNP() {
             </div>
             {rows.map((r) => <div key={r.l} style={{ height: 58, display: "flex", alignItems: "center", gap: 10, fontSize: 15.5, color: "#5B6573", borderBottom: "1px solid #E1E5EB" }}><X /><span><span className="np-vgl-m" style={{ display: "none", fontWeight: 700, color: "#1B2B3D" }}>{r.l}: </span>{r.a}</span></div>)}
           </div>
-          <div style={{ position: "relative", background: "#1B2B3D", color: "#fff", borderRadius: 22, padding: "0 22px 26px", boxShadow: "0 26px 60px rgba(27,43,61,0.32)" }}>
+          <div style={{ position: "relative", background: "#334A55", color: "#fff", borderRadius: 22, padding: "0 22px 26px", boxShadow: "0 26px 60px rgba(51,74,85,0.32)" }}>
             <div style={{ height: 92, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-              <div style={{ fontWeight: 800, fontSize: 12.5, letterSpacing: "0.14em", textTransform: "uppercase", color: "#FFE500" }}>Interliving Rehmann</div>
+              <div style={{ fontWeight: 800, fontSize: 12.5, letterSpacing: "0.14em", textTransform: "uppercase", color: "#E8DDCB" }}>Interliving Rehmann</div>
               <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 22 }}>0 % Finanzierung</div>
             </div>
             {rows.map((r) => <div key={r.l} style={{ height: 58, display: "flex", alignItems: "center", gap: 10, fontSize: 16.5, fontWeight: 700, borderBottom: "1px solid rgba(255,255,255,0.12)" }}><OK /><span><span className="np-vgl-m" style={{ display: "none", color: "rgba(255,255,255,0.7)", fontWeight: 600 }}>{r.l}: </span>{r.b}</span></div>)}
@@ -383,7 +430,7 @@ function VergleichNP() {
         </div>
       </Reveal>
       <Reveal>
-        <div style={{ maxWidth: 1000, margin: "34px auto 0", background: "#FFE500", borderRadius: 18, padding: "20px 26px", display: "flex", alignItems: "center", justifyContent: "center", gap: 14, flexWrap: "wrap", textAlign: "center" }}>
+        <div style={{ maxWidth: 1000, margin: "34px auto 0", background: "#E8DDCB", borderRadius: 18, padding: "20px 26px", display: "flex", alignItems: "center", justifyContent: "center", gap: 14, flexWrap: "wrap", textAlign: "center" }}>
           <I name="piggy-bank" size={30} color="#1B2B3D" stroke={2.2} />
           <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 24, color: "#1B2B3D" }}>Bei einer Küche für {fmt(P, 0)} € sparen Sie ca. <span style={{ color: "var(--reh-red)" }}>{fmt(zins, 0)} € Zinsen*</span></span>
         </div>
@@ -422,7 +469,7 @@ function RechnerNP() {
           <div style={{ fontWeight: 800, fontSize: 13, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--text-muted)" }}>Ihr Küchenbudget</div>
           <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 64, lineHeight: 1, color: "#1B2B3D", margin: "8px 0 22px", letterSpacing: "-0.02em" }}>{eur(preis, 0)} €</div>
           <div style={{ position: "relative", height: 44 }}>
-            <div style={{ position: "absolute", left: 0, right: 0, top: 18, height: 8, borderRadius: 999, background: "rgba(27,43,61,0.12)" }} />
+            <div style={{ position: "absolute", left: 0, right: 0, top: 18, height: 8, borderRadius: 999, background: "rgba(51,74,85,0.12)" }} />
             <div style={{ position: "absolute", left: 0, width: pct + "%", top: 18, height: 8, borderRadius: 999, background: "var(--reh-red)" }} />
             <input type="range" min="8000" max="40000" step="10" value={preis} onChange={(e) => setPreis(+e.target.value)} aria-label="Küchenbudget" style={{ position: "absolute", inset: 0, width: "100%", margin: 0, opacity: 0, cursor: "pointer" }} />
             <div style={{ position: "absolute", left: "calc(" + pct + "% - 16px)", top: 6, width: 32, height: 32, borderRadius: 999, background: "#fff", border: "4px solid var(--reh-red)", boxShadow: "0 4px 12px rgba(227,6,19,0.35)", pointerEvents: "none" }} />
@@ -431,7 +478,7 @@ function RechnerNP() {
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 24 }}>
             {presets.map((p) => {
               const on = p.preis === preis;
-              return <button key={p.label} onClick={() => setPreis(p.preis)} style={{ border: on ? "2px solid var(--reh-red)" : "2px solid rgba(27,43,61,0.15)", background: on ? "#fff" : "transparent", color: on ? "var(--reh-red)" : "#1B2B3D", borderRadius: 999, padding: "9px 16px", fontWeight: 700, fontSize: 14.5, cursor: "pointer" }}>{p.label} · {eur(p.preis, 0)} €</button>;
+              return <button key={p.label} onClick={() => setPreis(p.preis)} style={{ border: on ? "2px solid var(--reh-red)" : "2px solid rgba(51,74,85,0.15)", background: on ? "#fff" : "transparent", color: on ? "var(--reh-red)" : "#334A55", borderRadius: 999, padding: "9px 16px", fontWeight: 700, fontSize: 14.5, cursor: "pointer" }}>{p.label} · {eur(p.preis, 0)} €</button>;
             })}
           </div>
         </Reveal>
@@ -452,7 +499,7 @@ function RechnerNP() {
                 <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 70, lineHeight: 0.95, letterSpacing: "-0.03em" }}>{eu}</span>
                 <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 26, marginTop: 8, marginLeft: 2 }}>,{ct} €</span>
               </div>
-              <div style={{ textAlign: "center", background: "#FFE500", borderRadius: 8, padding: "8px 10px", fontWeight: 800, fontSize: 14, color: "#1B2B3D", margin: "10px 0 16px" }}>Sie sparen ca. {eur(bankZins, 0)} € Zinsen*</div>
+              <div style={{ textAlign: "center", background: "#E8DDCB", borderRadius: 8, padding: "8px 10px", fontWeight: 800, fontSize: 14, color: "#334A55", margin: "10px 0 16px" }}>Sie sparen ca. {eur(bankZins, 0)} € Zinsen*</div>
               <CTA size="md" block>Diesen Betrag anfragen</CTA>
               <div style={{ fontFamily: "ui-monospace,'SF Mono',Menlo,Consolas,monospace", fontSize: 11.5, color: "#9A948C", textAlign: "center", marginTop: 12 }}>Rechenbeispiel · 0 % eff. Jahreszins¹</div>
             </div>
@@ -470,7 +517,7 @@ function EekBadge({ e }) {
   return (
     <span style={{ display: "inline-flex", alignItems: "center", flex: "none" }} title={"Energieeffizienzklasse " + e.k}>
       {e.ag && <span style={{ display: "inline-flex", flexDirection: "column", justifyContent: "space-between", height: 22, width: 9, marginRight: 2, fontSize: 6.5, fontWeight: 800, lineHeight: 1, color: "#1B2B3D", border: "1px solid #1B2B3D", borderRadius: 2, padding: "1px 0", alignItems: "center" }}><span>A</span><span>G</span></span>}
-      <span style={{ position: "relative", display: "inline-flex", alignItems: "center", height: 22, padding: "0 8px 0 7px", background: e.c, color: e.c === "#FFE500" || e.c === "#B5D334" ? "#1B2B3D" : "#fff", fontWeight: 800, fontSize: 13, borderRadius: "3px 0 0 3px" }}>
+      <span style={{ position: "relative", display: "inline-flex", alignItems: "center", height: 22, padding: "0 8px 0 7px", background: e.c, color: e.c === "#E8DDCB" || e.c === "#B5D334" ? "#334A55" : "#fff", fontWeight: 800, fontSize: 13, borderRadius: "3px 0 0 3px" }}>
         {e.k}
         <span style={{ position: "absolute", right: -9, top: 0, width: 0, height: 0, borderTop: "11px solid transparent", borderBottom: "11px solid transparent", borderLeft: "9px solid " + e.c }} />
       </span>
@@ -497,7 +544,7 @@ function KuecheOverlay({ k, onClose }) {
     return () => { st.overflow = prev.o; st.position = prev.p; st.top = prev.t; st.width = prev.w; window.scrollTo(0, y); window.removeEventListener("keydown", onKey); };
   }, []);
   const plan = () => { onClose(); setTimeout(() => window.openFunnel && window.openFunnel(), 60); };
-  const arrow = { position: "absolute", top: "50%", transform: "translateY(-50%)", width: 42, height: 42, borderRadius: 999, border: "none", background: "rgba(255,255,255,0.94)", color: "#1B2B3D", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 14px rgba(0,0,0,0.18)" };
+  const arrow = { position: "absolute", top: "50%", transform: "translateY(-50%)", width: 42, height: 42, borderRadius: 999, border: "none", background: "rgba(255,255,255,0.94)", color: "#334A55", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 14px rgba(0,0,0,0.18)" };
   return (
     <div className="np-ov-wrap" onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 300, background: "rgba(16,26,38,0.72)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
       <div className="np-ov" role="dialog" aria-modal="true" aria-label={k.name} onClick={(e) => e.stopPropagation()} style={{ position: "relative", background: "#fff", borderRadius: 24, width: "100%", maxWidth: 1180, height: "min(780px, 92vh)", display: "grid", gridTemplateColumns: "minmax(0,1.25fr) minmax(0,1fr)", overflow: "hidden", boxShadow: "0 40px 100px rgba(0,0,0,0.35)" }}>
@@ -516,7 +563,7 @@ function KuecheOverlay({ k, onClose }) {
           </div>
           <div className="np-ov-thumbs" style={{ display: "flex", gap: 8, padding: 10, background: "#0F1822", overflowX: "auto" }}>
             {k.bilder.map((b, i) => (
-              <button key={b} onClick={() => setIdx(i)} aria-label={"Bild " + (i + 1)} style={{ flex: "0 0 auto", width: 84, height: 56, padding: 0, border: "2px solid " + (i === idx ? "#FFE500" : "transparent"), borderRadius: 8, overflow: "hidden", cursor: "pointer", background: "none", opacity: i === idx ? 1 : 0.62 }}>
+              <button key={b} onClick={() => setIdx(i)} aria-label={"Bild " + (i + 1)} style={{ flex: "0 0 auto", width: 84, height: 56, padding: 0, border: "2px solid " + (i === idx ? "#E8DDCB" : "transparent"), borderRadius: 8, overflow: "hidden", cursor: "pointer", background: "none", opacity: i === idx ? 1 : 0.62 }}>
                 <img src={b} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
               </button>
             ))}
@@ -530,16 +577,16 @@ function KuecheOverlay({ k, onClose }) {
             <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 30, lineHeight: 1.12, color: "#1B2B3D", margin: "8px 44px 12px 0" }}>{k.name}</h3>
             <p style={{ fontSize: 16, lineHeight: 1.6, color: "#4A5560", margin: "0 0 22px" }}>{k.text}</p>
 
-            <div style={{ background: "linear-gradient(135deg, #1B2B3D, #2A4361)", color: "#fff", borderRadius: 18, padding: "20px 22px", marginBottom: 24 }}>
+            <div style={{ background: "linear-gradient(135deg, #334A55, #2A4361)", color: "#fff", borderRadius: 18, padding: "20px 22px", marginBottom: 24 }}>
               <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
                 <div>
                   <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.72)" }}>Ihre Monatsrate</div>
-                  <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 46, lineHeight: 1, color: "#FFE500", marginTop: 4 }}>{rate} €</div>
+                  <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 46, lineHeight: 1, color: "#E8DDCB", marginTop: 4 }}>{rate} €</div>
                   <div style={{ fontSize: 14, color: "rgba(255,255,255,0.85)", marginTop: 6 }}>{m} Raten · 0 % Zinsen¹ · keine Anzahlung</div>
                 </div>
                 <div style={{ textAlign: "right", fontSize: 14, lineHeight: 1.6, color: "rgba(255,255,255,0.85)" }}>
                   <div>Kaufpreis <b style={{ color: "#fff" }}>{k.preis.toLocaleString("de-DE")} €</b></div>
-                  <div>Sie sparen ca. <b style={{ color: "#FFE500" }}>{sparen} €</b>*</div>
+                  <div>Sie sparen ca. <b style={{ color: "#E8DDCB" }}>{sparen} €</b>*</div>
                 </div>
               </div>
             </div>
@@ -569,7 +616,7 @@ function KuecheOverlay({ k, onClose }) {
             <p style={{ fontSize: 12.5, color: "var(--text-muted)", margin: "14px 0 0", lineHeight: 1.5 }}>Ausstellungsbeispiel, inkl. MwSt. Wir planen die Küche passend für Ihren Raum. Maße, Geräte und Preis rechnen wir im Termin individuell durch.</p>
           </div>
           <div style={{ padding: "16px 34px 22px", borderTop: "1px solid var(--border-subtle)", background: "#fff" }}>
-            <CTA size="md" block onClick={plan} sub="kostenfrei & unverbindlich in Velbert">Diese Küche mit 0 % planen</CTA>
+            <CTA size="md" block onClick={plan} sub="kostenfrei & unverbindlich in Velbert">Jetzt Küche mit 0 % planen</CTA>
           </div>
         </div>
       </div>
@@ -592,20 +639,20 @@ function KuechenRaten() {
     return (
       <Reveal key={k.id || k.name} delay={(i % 3) * 70} className={"np-k2 np-k2-s" + span} style={{ gridColumn: "span " + span }}>
         <button type="button" className="np-k2-card" onClick={() => setOpen(k)} aria-label={k.name + " – Details ansehen"}
-          style={{ position: "relative", display: "block", width: "100%", height: "100%", minHeight: big ? 520 : 440, padding: 0, border: "none", borderRadius: 24, overflow: "hidden", cursor: "pointer", textAlign: "left", background: "#1B2B3D", color: "#fff", boxShadow: "0 18px 44px rgba(27,43,61,0.16)" }}>
+          style={{ position: "relative", display: "block", width: "100%", height: "100%", minHeight: big ? 520 : 440, padding: 0, border: "none", borderRadius: 24, overflow: "hidden", cursor: "pointer", textAlign: "left", background: "#334A55", color: "#fff", boxShadow: "0 18px 44px rgba(51,74,85,0.16)" }}>
           <img className="np-k2-img" src={k.bilder ? k.bilder[0] : k.img} alt={k.name} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transition: "transform .6s cubic-bezier(.2,.7,.2,1)" }} />
           <span style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(16,26,38,0) 38%, rgba(16,26,38,0.55) 66%, rgba(16,26,38,0.92) 100%)" }} />
-          {k.badge && <span style={{ position: "absolute", top: 18, left: 18, background: "#FFE500", color: "#1B2B3D", fontWeight: 800, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", padding: "7px 13px", borderRadius: 999 }}>{k.badge}</span>}
+          {k.badge && <span style={{ position: "absolute", top: 18, left: 18, background: "#E8DDCB", color: "#334A55", fontWeight: 800, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", padding: "7px 13px", borderRadius: 999 }}>{k.badge}</span>}
           {(window.LP.kuechenMarken || {})[k.marke] && <span style={{ position: "absolute", top: 16, right: 16, display: "inline-flex", alignItems: "center", justifyContent: "center", height: 40, padding: "7px 14px", background: "#fff", borderRadius: 10, boxShadow: "0 4px 14px rgba(0,0,0,0.18)" }}><img src={window.LP.kuechenMarken[k.marke].logo} alt={window.LP.kuechenMarken[k.marke].name} style={{ height: "100%", width: "auto", maxWidth: 110, objectFit: "contain", display: "block" }} /></span>}
           <span style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: big ? "30px 32px" : "24px 24px", display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
             <span style={{ minWidth: 0, flex: "1 1 220px" }}>
               <span style={{ display: "block", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: big ? 30 : 23, lineHeight: 1.15, margin: "0 0 12px", textWrap: "balance" }}>{k.name}</span>
               <span style={{ display: "flex", alignItems: "flex-end", gap: 10, flexWrap: "wrap" }}>
-                <span style={{ display: "inline-flex", alignItems: "flex-start", color: "#FFE500" }}>
+                <span style={{ display: "inline-flex", alignItems: "flex-start", color: "#E8DDCB" }}>
                   <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: big ? 60 : 48, lineHeight: 0.9, letterSpacing: "-0.03em" }}>{eu}</span>
                   <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: big ? 22 : 19, lineHeight: 1, marginTop: 4, marginLeft: 2 }}>,{ct} €</span>
                 </span>
-                <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: big ? 20 : 17, color: "#FFE500", paddingBottom: 4 }}>/mtl.</span>
+                <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: big ? 20 : 17, color: "#E8DDCB", paddingBottom: 4 }}>/mtl.</span>
               </span>
             </span>
             <span className="np-k2-more" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "transparent", color: "rgba(255,255,255,0.82)", fontWeight: 700, fontSize: 13.5, padding: "6px 2px", borderBottom: "1px solid rgba(255,255,255,0.4)", flex: "none", transition: "color .2s, border-color .2s" }}>Mehr dazu <I name="arrow-right" size={14} stroke={2.2} /></span>
@@ -616,9 +663,9 @@ function KuechenRaten() {
   };
   const plakat = (
     <Reveal key="plakat" delay={0} className="np-k2 np-k2-s2" style={{ gridColumn: "span 2" }}>
-      <div style={{ position: "relative", height: "100%", minHeight: 520, borderRadius: 24, overflow: "hidden", color: "#fff", display: "flex", flexDirection: "column", background: "linear-gradient(165deg, #2A4361 0%, #1B2B3D 55%, #14212F 100%)" }}>
+      <div style={{ position: "relative", height: "100%", minHeight: 520, borderRadius: 24, overflow: "hidden", color: "#fff", display: "flex", flexDirection: "column", background: "linear-gradient(165deg, #2A4361 0%, #334A55 55%, #14212F 100%)" }}>
         <div style={{ position: "relative", flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center", padding: "40px 28px" }}>
-          <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 112, lineHeight: 0.88, letterSpacing: "-0.04em", margin: "0 0 6px", color: "#FFE500" }}>100</div>
+          <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 112, lineHeight: 0.88, letterSpacing: "-0.04em", margin: "0 0 6px", color: "#E8DDCB" }}>100</div>
           <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 24 }}>Ausstellungsküchen</div>
           <div style={{ width: 44, height: 3, background: "#fff", opacity: 0.5, borderRadius: 2, margin: "22px auto 20px" }} />
           <div style={{ fontWeight: 800, fontSize: 13, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.78)" }}>Auf über</div>
@@ -640,7 +687,11 @@ function KuechenRaten() {
       <div className="np-kuechen2" style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 22, maxWidth: 1280, margin: "0 auto" }}>
         {cells}
       </div>
-      <p style={{ fontSize: 13.5, color: "var(--text-muted)", textAlign: "center", maxWidth: 760, margin: "30px auto 0" }}>Unverbindliche Ausstellungsbeispiele, Preise inkl. MwSt. Raten bei 0 % effektivem Jahreszins über {m} Monate.¹ Ihre Küche rechnen wir im Planungstermin genauso offen durch.</p>
+      <p style={{ fontSize: 13.5, color: "var(--text-muted)", textAlign: "center", maxWidth: 760, margin: "22px auto 0" }}>Unverbindliche Ausstellungsbeispiele, Preise inkl. MwSt. Raten bei 0 % effektivem Jahreszins über {m} Monate.¹ Ihre Küche rechnen wir im Planungstermin genauso offen durch.</p>
+      <Reveal className="np-gs-banner" style={{ maxWidth: 980, margin: "30px auto 0" }}>
+        <img src="lp/assets/gratis-gs-banner2.webp" alt="Geschirrspüler gratis" loading="lazy" style={{ width: "100%", height: "auto", display: "block" }} />
+        <div id="geschenk" style={{ textAlign: "center", marginTop: 8, fontSize: 13, lineHeight: 1.45, color: "var(--text-muted)" }}>Miele G 7191 SCVi 125 Edition, vollintegriert, Edelstahl, UVP 1.529 €<sup style={{ fontSize: "0.7em" }}>3</sup></div>
+      </Reveal>
       {open && <KuecheOverlay k={open} onClose={() => setOpen(null)} />}
     </Section>
   );
@@ -659,16 +710,16 @@ function ProspektNP() {
           <p style={{ fontSize: 18, lineHeight: 1.6, color: "#4A5560", margin: "0 0 28px", maxWidth: 470 }}>{p.text || "Ausgewählte Küchen aus unserer Ausstellung, mit Markengeräten, allen Maßen und Ihrer Monatsrate bei 0 % auf bis zu " + L.aktion.finanzierungMonate + " Monate."}</p>
           <div style={{ display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap" }}>
             {p.link
-              ? <a href={p.link} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "#1B2B3D", color: "#fff", fontWeight: 800, fontSize: 17, padding: "16px 26px", borderRadius: 14, textDecoration: "none" }}><I name="book-open" size={20} color="#fff" stroke={2.2} />Prospekt durchblättern</a>
+              ? <a href={p.link} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "#334A55", color: "#fff", fontWeight: 800, fontSize: 17, padding: "16px 26px", borderRadius: 14, textDecoration: "none" }}><I name="book-open" size={20} color="#fff" stroke={2.2} />Prospekt durchblättern</a>
               : <span style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "#C9D0DA", color: "#fff", fontWeight: 800, fontSize: 17, padding: "16px 26px", borderRadius: 14 }}><I name="book-open" size={20} color="#fff" stroke={2.2} />Prospekt folgt in Kürze</span>}
             <a href="#kuechen" style={{ fontWeight: 700, fontSize: 16, color: "#1B2B3D", textDecoration: "none", borderBottom: "2px solid var(--reh-red)", paddingBottom: 2 }}>Beispielküchen ansehen →</a>
           </div>
         </Reveal>
         <Reveal delay={90}>
           <a href={p.link || "#kuechen"} target={p.link ? "_blank" : undefined} rel="noopener" style={{ position: "relative", display: "block", maxWidth: 420, margin: "0 auto", textDecoration: "none" }}>
-            <div aria-hidden="true" style={{ position: "absolute", inset: 0, transform: "translate(18px, 14px) rotate(4deg)", background: "#fff", borderRadius: 6, boxShadow: "0 18px 40px rgba(27,43,61,0.12)" }} />
-            <div aria-hidden="true" style={{ position: "absolute", inset: 0, transform: "translate(9px, 7px) rotate(2deg)", background: "#fff", borderRadius: 6, boxShadow: "0 18px 40px rgba(27,43,61,0.12)" }} />
-            <div style={{ position: "relative", aspectRatio: "3 / 4", background: "#fff", borderRadius: 6, overflow: "hidden", boxShadow: "0 30px 60px rgba(27,43,61,0.25)", transform: "rotate(-2deg)" }}>
+            <div aria-hidden="true" style={{ position: "absolute", inset: 0, transform: "translate(18px, 14px) rotate(4deg)", background: "#fff", borderRadius: 6, boxShadow: "0 18px 40px rgba(51,74,85,0.12)" }} />
+            <div aria-hidden="true" style={{ position: "absolute", inset: 0, transform: "translate(9px, 7px) rotate(2deg)", background: "#fff", borderRadius: 6, boxShadow: "0 18px 40px rgba(51,74,85,0.12)" }} />
+            <div style={{ position: "relative", aspectRatio: "3 / 4", background: "#fff", borderRadius: 6, overflow: "hidden", boxShadow: "0 30px 60px rgba(51,74,85,0.25)", transform: "rotate(-2deg)" }}>
               {p.cover
                 ? <img src={p.cover} alt="Küchenprospekt Interliving Rehmann" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                 : <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", background: "#fff" }}>
@@ -676,10 +727,10 @@ function ProspektNP() {
                       <img src={L.logos.farbig} alt="Interliving Rehmann" style={{ height: 22, width: "auto", display: "block" }} />
                       <span style={{ fontWeight: 800, fontSize: 9.5, letterSpacing: "0.14em", textTransform: "uppercase", color: "#1B2B3D" }}>Küchen 2026</span>
                     </div>
-                    <div style={{ position: "relative", flex: "1 1 auto", minHeight: 0, background: "#1B2B3D url(lp/assets/hero-np.webp) center/cover no-repeat" }}>
-                      <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(27,43,61,0) 45%, rgba(27,43,61,0.88) 100%)" }} />
+                    <div style={{ position: "relative", flex: "1 1 auto", minHeight: 0, background: "#334A55 url(lp/assets/hero-np.webp) center/cover no-repeat" }}>
+                      <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(51,74,85,0) 45%, rgba(51,74,85,0.88) 100%)" }} />
                       <div style={{ position: "absolute", left: 16, right: 16, bottom: 14, color: "#fff" }}>
-                        <div style={{ fontWeight: 800, fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", color: "#FFE500" }}>Ihre Traumküche</div>
+                        <div style={{ fontWeight: 800, fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", color: "#E8DDCB" }}>Ihre Traumküche</div>
                         <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 25, lineHeight: 1.02, textTransform: "uppercase", marginTop: 4 }}>Heute planen,<br />entspannt zahlen.</div>
                       </div>
                     </div>
@@ -745,7 +796,7 @@ function WegZumTermin() {
         {steps.map((s, i) => (
           <Reveal key={s.n} delay={i * 70}>
             <div style={{ height: "100%", background: s.hi ? "linear-gradient(165deg, #F2222E 0%, #D90512 100%)" : "var(--surface-page)", borderRadius: 18, padding: "26px 22px", border: s.hi ? "none" : "1px solid var(--border-subtle)", boxShadow: s.hi ? "0 18px 40px rgba(227,6,19,0.28)" : "none", color: s.hi ? "#fff" : undefined }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}><div style={{ width: 46, height: 46, borderRadius: 999, background: s.hi ? "#fff" : i === 0 ? "var(--reh-red)" : "#1B2B3D", color: s.hi ? "var(--reh-red)" : "#fff", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 22, display: "flex", alignItems: "center", justifyContent: "center" }}>{s.n}</div></div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}><div style={{ width: 46, height: 46, borderRadius: 999, background: s.hi ? "#fff" : i === 0 ? "var(--reh-red)" : "#334A55", color: s.hi ? "var(--reh-red)" : "#fff", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 22, display: "flex", alignItems: "center", justifyContent: "center" }}>{s.n}</div></div>
               <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 20, color: s.hi ? "#fff" : "var(--text-strong)", margin: "16px 0 8px" }}>{s.t}</div>
               <div style={{ fontSize: 16, lineHeight: 1.55, color: s.hi ? "rgba(255,255,255,0.9)" : "var(--text-muted)" }}>{s.s}</div>
               {s.tag && <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 12, color: "#1E7A3C", fontWeight: 800, fontSize: 14, textTransform: "uppercase", letterSpacing: "0.08em" }}><I name="check" size={16} stroke={3} />{s.tag}</div>}
@@ -796,7 +847,7 @@ function SwipeBilderNP({ bilder, alt }) {
         ))}
       </div>
       <div style={{ position: "absolute", top: 14, right: 14, zIndex: 3, display: "flex", gap: 5 }}>
-        {bilder.map((b, n) => <span key={b} style={{ width: n === i ? 18 : 6, height: 6, borderRadius: 999, background: n === i ? "#FFE500" : "rgba(255,255,255,0.75)", transition: "width .3s" }} />)}
+        {bilder.map((b, n) => <span key={b} style={{ width: n === i ? 18 : 6, height: 6, borderRadius: 999, background: n === i ? "#E8DDCB" : "rgba(255,255,255,0.75)", transition: "width .3s" }} />)}
       </div>
     </div>
   );
@@ -841,11 +892,11 @@ function HausGalerieNP() {
 function HausBannerNP() {
   const L = window.LP;
   return (
-    <div className="np-hausbanner" style={{ position: "relative", minHeight: 420, display: "flex", alignItems: "center", background: "#1B2B3D url(lp/assets/haus/gebaeude.webp) center/cover no-repeat" }}>
+    <div className="np-hausbanner" style={{ position: "relative", minHeight: 420, display: "flex", alignItems: "center", background: "#334A55 url(lp/assets/haus/gebaeude.webp) center/cover no-repeat" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(16,26,38,0.88) 0%, rgba(16,26,38,0.55) 55%, rgba(16,26,38,0.15) 100%)" }} />
       <div style={{ position: "relative", maxWidth: 1180, width: "100%", margin: "0 auto", padding: "64px var(--gutter)", color: "#fff" }}>
         <div style={{ maxWidth: 560 }}>
-          <div style={{ fontWeight: 800, fontSize: 13, letterSpacing: "0.16em", textTransform: "uppercase", color: "#FFE500" }}>Inhabergeführt seit 1887</div>
+          <div style={{ fontWeight: 800, fontSize: 13, letterSpacing: "0.16em", textTransform: "uppercase", color: "#E8DDCB" }}>Inhabergeführt seit 1887</div>
           <h2 style={{ fontSize: 40, lineHeight: 1.12, margin: "12px 0 14px", color: "#fff" }}>Persönlich beraten. Fair finanziert. Sauber montiert.</h2>
           <p style={{ fontSize: 17.5, lineHeight: 1.6, opacity: 0.9, margin: "0 0 26px" }}>Bei uns planen Sie mit echten Menschen, die Ihre Küche von der ersten Skizze bis zur Montage begleiten, und auch danach für Sie da sind.</p>
           <CTA size="lg">{window.npCta()}</CTA>
@@ -867,11 +918,11 @@ function KwGalNP({ bilder }) {
   const btn = (dir) => {
     const off = dir < 0 ? i <= 0 : i >= n - 1;
     return (
-      <button type="button" aria-label={dir < 0 ? "Vorheriges Bild" : "Nächstes Bild"} onClick={() => to(i + dir)} style={{ position: "absolute", top: "50%", [dir < 0 ? "left" : "right"]: 16, transform: "translateY(-50%)", width: 44, height: 44, borderRadius: "50%", border: 0, background: "rgba(255,255,255,0.95)", color: "#1B2B3D", fontSize: 26, lineHeight: 1, paddingBottom: 3, cursor: "pointer", boxShadow: "0 8px 20px -8px rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center", opacity: off ? 0 : 1, pointerEvents: off ? "none" : "auto", transition: "opacity 160ms ease" }}>{dir < 0 ? "‹" : "›"}</button>
+      <button type="button" aria-label={dir < 0 ? "Vorheriges Bild" : "Nächstes Bild"} onClick={() => to(i + dir)} style={{ position: "absolute", top: "50%", [dir < 0 ? "left" : "right"]: 16, transform: "translateY(-50%)", width: 44, height: 44, borderRadius: "50%", border: 0, background: "rgba(255,255,255,0.95)", color: "#334A55", fontSize: 26, lineHeight: 1, paddingBottom: 3, cursor: "pointer", boxShadow: "0 8px 20px -8px rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center", opacity: off ? 0 : 1, pointerEvents: off ? "none" : "auto", transition: "opacity 160ms ease" }}>{dir < 0 ? "‹" : "›"}</button>
     );
   };
   return (
-    <div className="kw9-gal" style={{ position: "relative", background: "#1B2B3D", borderRadius: 12, overflow: "hidden" }}>
+    <div className="kw9-gal" style={{ position: "relative", background: "#334A55", borderRadius: 12, overflow: "hidden" }}>
       <div ref={tr} onScroll={onScroll} className="kw9-track" style={{ display: "flex", overflowX: "auto", scrollSnapType: "x mandatory", scrollbarWidth: "none" }}>
         {bilder.map((b) => (
           <img key={b.src} src={b.src} alt={b.alt} loading="lazy" decoding="async" width="1200" height="675" style={{ flex: "0 0 100%", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", scrollSnapAlign: "center", display: "block" }} />
@@ -924,9 +975,9 @@ function VideoNP() {
   const L = window.LP;
   const vid = (L.media && L.media.testimonialVimeoId) || "";
   return (
-    <Section bg="#1B2B3D" id="video">
+    <Section bg="#334A55" id="video">
       <Reveal style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 36px" }}>
-        <Eyebrow color="#FFE500">Echte Stimmen</Eyebrow>
+        <Eyebrow color="#E8DDCB">Echte Stimmen</Eyebrow>
         <h2 style={{ fontSize: 42, margin: "12px 0 14px", color: "#fff" }}>Unsere Kundin erzählt von ihrer neuen Küche</h2>
         <p style={{ fontSize: 18, lineHeight: 1.6, color: "rgba(255,255,255,0.8)", margin: 0 }}>Von der ersten Planung bis zur fertigen Montage, so hat sie ihr Küchenprojekt mit Rehmann erlebt.</p>
       </Reveal>
@@ -958,7 +1009,7 @@ function TeamNP() {
       <img src={m.img} alt={m.name} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 22%", display: "block" }} />
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(16,26,38,0) 52%, rgba(16,26,38,0.85) 100%)" }} />
       <div style={{ position: "absolute", left: big ? 28 : 16, right: big ? 28 : 16, bottom: big ? 26 : 14, color: "#fff" }}>
-        {big && <div style={{ display: "inline-block", background: "#FFE500", color: "#1B2B3D", fontWeight: 800, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", padding: "6px 12px", borderRadius: 999, marginBottom: 12 }}>{m.rolle}</div>}
+        {big && <div style={{ display: "inline-block", background: "#E8DDCB", color: "#334A55", fontWeight: 800, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", padding: "6px 12px", borderRadius: 999, marginBottom: 12 }}>{m.rolle}</div>}
         <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: big ? 30 : 18, lineHeight: 1.15 }}>{m.name}</div>
         {!big && <div style={{ fontSize: 13.5, opacity: 0.85, marginTop: 2 }}>{m.rolle}</div>}
       </div>
@@ -973,15 +1024,15 @@ function TeamNP() {
       </Reveal>
       {owner && (
         <Reveal style={{ marginBottom: 18 }}>
-          <div className="np-owner-card" style={{ display: "grid", gridTemplateColumns: "minmax(0, 300px) minmax(0, 1fr)", gap: 0, background: "#1B2B3D", borderRadius: 22, overflow: "hidden", color: "#fff" }}>
+          <div className="np-owner-card" style={{ display: "grid", gridTemplateColumns: "minmax(0, 300px) minmax(0, 1fr)", gap: 0, background: "#334A55", borderRadius: 22, overflow: "hidden", color: "#fff" }}>
             <div className="np-owner-photo" style={{ position: "relative", aspectRatio: "4 / 5", background: "#E7E2DA" }}>
               <img src={owner.img} alt={owner.name} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%", display: "block" }} />
             </div>
             <div style={{ padding: "40px 44px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 14 }}>
-              <div style={{ display: "inline-block", alignSelf: "flex-start", background: "#FFE500", color: "#1B2B3D", fontWeight: 800, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", padding: "6px 12px", borderRadius: 999 }}>{owner.rolle}</div>
+              <div style={{ display: "inline-block", alignSelf: "flex-start", background: "#E8DDCB", color: "#334A55", fontWeight: 800, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", padding: "6px 12px", borderRadius: 999 }}>{owner.rolle}</div>
               <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 40, lineHeight: 1.05 }}>{owner.name}</div>
               <div style={{ fontSize: 17.5, lineHeight: 1.6, color: "rgba(255,255,255,0.82)", maxWidth: 520 }}>Familienbetrieb seit {L.trust.gegruendet}: Bei uns plant und montiert ein festes Team aus Velbert, mit dem Inhaber persönlich im Haus.</div>
-              <div style={{ fontFamily: "'Brush Script MT', cursive", fontStyle: "italic", fontSize: 32, color: "#FFE500", lineHeight: 1, marginTop: 6 }}>{owner.name}</div>
+              <div style={{ fontFamily: "'Brush Script MT', cursive", fontStyle: "italic", fontSize: 32, color: "#E8DDCB", lineHeight: 1, marginTop: 6 }}>{owner.name}</div>
             </div>
           </div>
         </Reveal>
@@ -1002,7 +1053,7 @@ function AboutNP() {
   const L = window.LP;
   const drohne = "https://res.cloudinary.com/dusdhljtc/image/upload/f_auto,q_auto,w_2000/nl-header-drohne.jpg";
   return (
-    <section className="np-about" style={{ position: "relative", color: "#fff", overflow: "hidden", background: "#1B2B3D url(" + drohne + ") center/cover no-repeat" }}>
+    <section className="np-about" style={{ position: "relative", color: "#fff", overflow: "hidden", background: "#334A55 url(" + drohne + ") center/cover no-repeat" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(16,26,38,0.55) 0%, rgba(16,26,38,0.78) 45%, rgba(16,26,38,0.94) 100%)" }} />
       <div className="np-about-grid" style={{ position: "relative", maxWidth: 1180, margin: "0 auto", padding: "110px var(--gutter)", display: "grid", gridTemplateColumns: "minmax(0, 0.95fr) minmax(0, 1.05fr)", gap: 64, alignItems: "center" }}>
         <Reveal>
@@ -1015,15 +1066,15 @@ function AboutNP() {
               <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 24, lineHeight: 1.1 }}>Küchen-Centrum</div>
               <div style={{ fontSize: 14, opacity: 0.9, marginTop: 2 }}>Flandersbacher Weg 2 · Velbert</div>
             </div>
-            <div style={{ position: "absolute", right: -10, top: 26, width: 112, height: 112, borderRadius: "50%", background: "#FFE500", color: "#1B2B3D", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", boxShadow: "0 18px 40px rgba(0,0,0,0.3)", transform: "rotate(8deg)" }}>
+            <div style={{ position: "absolute", right: -10, top: 26, width: 112, height: 112, borderRadius: "50%", background: "#E8DDCB", color: "#334A55", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", boxShadow: "0 18px 40px rgba(0,0,0,0.3)", transform: "rotate(8deg)" }}>
               <div style={{ fontWeight: 800, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase" }}>Seit</div>
               <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 34, lineHeight: 1 }}>{L.trust.gegruendet}</div>
             </div>
           </div>
         </Reveal>
         <Reveal delay={120}>
-          <Eyebrow color="#FFE500">Ihr Möbelhaus in Velbert</Eyebrow>
-          <h2 style={{ color: "#fff", fontSize: "clamp(34px, 3.8vw, 48px)", lineHeight: 1.08, margin: "14px 0 22px" }}>Seit {L.trust.gegruendet} ein Versprechen: <span style={{ color: "#FFE500" }}>ehrliche Beratung</span></h2>
+          <Eyebrow color="#E8DDCB">Ihr Möbelhaus in Velbert</Eyebrow>
+          <h2 style={{ color: "#fff", fontSize: "clamp(34px, 3.8vw, 48px)", lineHeight: 1.08, margin: "14px 0 22px" }}>Seit {L.trust.gegruendet} ein Versprechen: <span style={{ color: "#E8DDCB" }}>ehrliche Beratung</span></h2>
           <p style={{ fontSize: 18.5, lineHeight: 1.65, color: "rgba(255,255,255,0.86)", margin: "0 0 16px" }}>Als inhabergeführter Familienbetrieb stehen wir seit über {L.trust.jahre} Jahren mit unserem Namen für Qualität. Bei uns sind Sie keine Nummer, wir nehmen uns Zeit, hören zu und planen Ihre Küche so, wie sie zu Ihrem Leben passt.</p>
           <p style={{ fontSize: 18.5, lineHeight: 1.65, color: "rgba(255,255,255,0.86)", margin: "0 0 30px" }}>Über {L.trust.musterkuechen} Ausstellungsküchen auf über 2.500 qm zum Anfassen, eigene Monteure und ein Service, der auch nach dem Kauf für Sie da ist.</p>
           <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap", paddingTop: 24, borderTop: "1px solid rgba(255,255,255,0.18)" }}>
@@ -1051,7 +1102,7 @@ function FinalCTANP() {
   return (
     <div style={{ background: "#fff", padding: "40px var(--gutter) 90px" }}>
       <Reveal>
-        <div className="np-final" style={{ maxWidth: 1160, margin: "0 auto", borderRadius: 26, overflow: "hidden", display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", background: "#F3EEE6", boxShadow: "0 24px 60px rgba(27,43,61,0.12)" }}>
+        <div className="np-final" style={{ maxWidth: 1160, margin: "0 auto", borderRadius: 26, overflow: "hidden", display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", background: "#F3EEE6", boxShadow: "0 24px 60px rgba(51,74,85,0.12)" }}>
           <div style={{ padding: "56px 54px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
             <div style={{ fontWeight: 700, fontSize: 15, color: "var(--text-muted)" }}>Bereit für Ihre neue Küche?</div>
             <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, textTransform: "uppercase", fontSize: 44, lineHeight: 1.02, color: "#1B2B3D", margin: "10px 0 16px" }}>Planungstermin<br /><span style={{ color: "var(--reh-red)" }}>heute sichern</span></h2>
@@ -1063,7 +1114,7 @@ function FinalCTANP() {
           </div>
           <div className="np-final-img" style={{ position: "relative", minHeight: 420 }}>
             {k.img && <img src={k.img} alt={k.name || "Küche"} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />}
-            <div style={{ position: "absolute", left: 22, bottom: 22, background: "#fff", borderRadius: 16, padding: "12px 18px", boxShadow: "0 14px 36px rgba(27,43,61,0.25)" }}>
+            <div style={{ position: "absolute", left: 22, bottom: 22, background: "#fff", borderRadius: 16, padding: "12px 18px", boxShadow: "0 14px 36px rgba(51,74,85,0.25)" }}>
               <div style={{ fontWeight: 800, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--reh-red)" }}>Monatlich ab</div>
               <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 30, color: "#1B2B3D" }}>{(Math.min.apply(null, (L.beispielkuechen || [{ preis: 10990 }]).map((x) => x.preis)) / m).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €</div>
             </div>
@@ -1099,4 +1150,4 @@ function StickyNP({ onOpen }) {
   );
 }
 
-Object.assign(window, { AboutNP, TeamNP, VideoNP, KuechenweltNP, KwGalNP, HausGalerieNP, HausBannerNP, HeroNP, ProspektNP, ProblemNP, StatsNP, BeratungNP, RechnerNP, FahrplanNP, MarkenNP, Kontingent, Angebot, KuechenRaten, VergleichNP, WegZumTermin, FinalCTANP, StickyNP });
+Object.assign(window, { GeschenkNP, AboutNP, TeamNP, VideoNP, KuechenweltNP, KwGalNP, HausGalerieNP, HausBannerNP, HeroNP, ProspektNP, ProblemNP, StatsNP, BeratungNP, RechnerNP, FahrplanNP, MarkenNP, Kontingent, Angebot, KuechenRaten, VergleichNP, WegZumTermin, FinalCTANP, StickyNP });

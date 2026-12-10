@@ -23,16 +23,16 @@ function SocialProof() {
 function About() {
   const L = window.LP;
   return (
-    <Section bg="var(--navy-500)" style={{ color: "#fff" }}>
+    <Section bg="#334A55" style={{ color: "#fff" }}>
       <div style={{ display: "grid", gridTemplateColumns: "0.9fr 1.1fr", gap: 52, alignItems: "center" }} className="about-grid">
         <Reveal style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-          <div style={{ borderRadius: 18, overflow: "hidden", aspectRatio: "3/4", background: "var(--navy-700)", gridRow: "span 2" }}>
+          <div style={{ borderRadius: 18, overflow: "hidden", aspectRatio: "3/4", background: "#334A55", gridRow: "span 2" }}>
             <img src={L.haus.gebaeude} alt="Küchen-Centrum Interliving Rehmann in Velbert" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
           </div>
-          <div style={{ borderRadius: 18, overflow: "hidden", aspectRatio: "1/1", background: "var(--navy-700)" }}>
+          <div style={{ borderRadius: 18, overflow: "hidden", aspectRatio: "1/1", background: "#334A55" }}>
             <img src={L.haus.ausstellung1} alt="Küchenausstellung" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
           </div>
-          <div style={{ borderRadius: 18, overflow: "hidden", aspectRatio: "1/1", background: "var(--navy-700)" }}>
+          <div style={{ borderRadius: 18, overflow: "hidden", aspectRatio: "1/1", background: "#334A55" }}>
             <img src={L.haus.ausstellung2} alt="Küchenausstellung" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
           </div>
         </Reveal>
@@ -126,7 +126,7 @@ function FinalCTA() {
 function Footer() {
   const L = window.LP;
   return (
-    <footer style={{ background: "var(--navy-700)", color: "var(--neutral-300)", padding: "56px var(--gutter) 28px" }}>
+    <footer style={{ background: "#334A55", color: "var(--neutral-300)", padding: "56px var(--gutter) 28px" }}>
       <div style={{ maxWidth: 1140, margin: "0 auto", display: "grid", gridTemplateColumns: "1.4fr 1fr 1fr", gap: 40 }} className="footer-grid">
         <div>
           <img src={L.logos.weiss} alt="Interliving Rehmann" style={{ height: 50, marginBottom: 16 }} />

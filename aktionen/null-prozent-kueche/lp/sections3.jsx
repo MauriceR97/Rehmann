@@ -48,11 +48,11 @@ function Beispielkuechen() {
           return (
             <Reveal key={k.name} delay={i * 110} style={{ height: "100%" }}>
               <div style={{ height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column", background: "var(--surface-page)", borderRadius: 20, overflow: "hidden", border: "1px solid var(--border-subtle)", boxShadow: "var(--shadow-sm)" }}>
-                <div style={{ position: "relative", aspectRatio: "4/3", background: "var(--navy-700)" }}>
+                <div style={{ position: "relative", aspectRatio: "4/3", background: "#334A55" }}>
                   {k.img
                     ? <img src={k.img} alt={k.name} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                     : <image-slot id={"lp-kueche-" + i} shape="rect" fit="cover" placeholder={"Foto " + k.name} style={{ width: "100%", height: "100%" }}></image-slot>}
-                  <span style={{ position: "absolute", top: 12, left: 12, background: "var(--navy-500)", color: "#fff", fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", padding: "6px 12px", borderRadius: 999 }}>{k.badge}</span>
+                  <span style={{ position: "absolute", top: 12, left: 12, background: "#334A55", color: "#fff", fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", padding: "6px 12px", borderRadius: 999 }}>{k.badge}</span>
                 </div>
                 <div style={{ padding: 26, display: "flex", flexDirection: "column", flex: 1 }}>
                   <h3 style={{ fontSize: 23, margin: "0 0 4px" }}>{k.name}</h3>
@@ -90,7 +90,7 @@ function Plaetze() {
       <Reveal style={{ marginBottom: 20, borderRadius: 22, overflow: "hidden", boxShadow: "var(--shadow-md)" }}>
         <img src={L.monteurFoto} alt="Unsere Monteure beim Küchenaufbau" loading="lazy" style={{ width: "100%", height: "auto", maxHeight: 360, objectFit: "cover", display: "block" }} />
       </Reveal>
-      <Reveal style={{ background: "var(--navy-500)", borderRadius: 22, padding: "38px 40px", color: "#fff", display: "grid", gridTemplateColumns: "1fr auto", gap: 32, alignItems: "center" }} className="calc-grid">
+      <Reveal style={{ background: "#334A55", borderRadius: 22, padding: "38px 40px", color: "#fff", display: "grid", gridTemplateColumns: "1fr auto", gap: 32, alignItems: "center" }} className="calc-grid">
         <div>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 12, color: "var(--red-300)", fontWeight: 800, fontSize: 15, letterSpacing: "0.08em", textTransform: "uppercase" }}>
             <I name="users" size={20} /> Eigenes Montageteam · begrenzte Kapazität
@@ -131,7 +131,7 @@ function Vergleich() {
         {[{ id: "lp-vorher", lab: "Vorher", icon: "image", note: "Ihre alte Küche", neg: true, img: "lp/assets/vergleich-alt.webp" }, { id: "lp-nachher", lab: "Nachher", icon: "sparkles", note: "Ihre neue Traumküche", neg: false, img: "lp/assets/vergleich-neu.webp" }].map((b) => (
           <div key={b.id} style={{ position: "relative", borderRadius: 18, overflow: "hidden", aspectRatio: "16/11", background: "var(--neutral-150)", border: b.neg ? "1px solid var(--border-subtle)" : "2px solid var(--reh-red)" }}>
             <img src={b.img} alt={b.note} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-            <span style={{ position: "absolute", top: 14, left: 14, display: "inline-flex", alignItems: "center", gap: 7, background: b.neg ? "var(--navy-600)" : "var(--reh-red)", color: "#fff", fontWeight: 800, fontSize: 14, textTransform: "uppercase", letterSpacing: "0.06em", padding: "7px 13px", borderRadius: 999 }}><I name={b.icon} size={16} /> {b.lab}</span>
+            <span style={{ position: "absolute", top: 14, left: 14, display: "inline-flex", alignItems: "center", gap: 7, background: b.neg ? "#334A55" : "var(--reh-red)", color: "#fff", fontWeight: 800, fontSize: 14, textTransform: "uppercase", letterSpacing: "0.06em", padding: "7px 13px", borderRadius: 999 }}><I name={b.icon} size={16} /> {b.lab}</span>
           </div>
         ))}
       </Reveal>
@@ -153,7 +153,7 @@ function Vergleich() {
           </div>
         </Reveal>
         <Reveal delay={120} style={{ height: "100%" }}>
-          <div style={{ height: "100%", boxSizing: "border-box", background: "var(--navy-500)", color: "#fff", borderRadius: 20, padding: 34, border: "2px solid var(--reh-red)", position: "relative", boxShadow: "var(--shadow-md)" }}>
+          <div style={{ height: "100%", boxSizing: "border-box", background: "#334A55", color: "#fff", borderRadius: 20, padding: 34, border: "2px solid var(--reh-red)", position: "relative", boxShadow: "var(--shadow-md)" }}>
             <span style={{ position: "absolute", top: -14, right: 24, background: "var(--reh-red)", color: "#fff", fontSize: 13, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", padding: "6px 14px", borderRadius: 999 }}>Empfohlen</span>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 22 }}>
               <span style={{ width: 48, height: 48, borderRadius: 12, background: "var(--reh-red)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}><I name="sparkles" size={26} /></span>
@@ -230,7 +230,7 @@ function VideoTestimonial() {
   const vid = (L.media && L.media.testimonialVimeoId) || "";
   const [playing, setPlaying] = React.useState(false);
   return (
-    <Section bg="var(--navy-500)" style={{ color: "#fff" }} id="video">
+    <Section bg="#334A55" style={{ color: "#fff" }} id="video">
       <Reveal style={{ textAlign: "center", marginBottom: 40 }}>
         <Eyebrow color="var(--red-300)">Echte Stimmen</Eyebrow>
         <h2 style={{ color: "#fff", fontSize: 44, margin: "12px 0 12px" }}>Familie erzählt von ihrer neuen Küche</h2>
@@ -239,7 +239,7 @@ function VideoTestimonial() {
         </p>
       </Reveal>
       <Reveal style={{ maxWidth: 920, margin: "0 auto" }}>
-        <div style={{ position: "relative", aspectRatio: "16/9", borderRadius: 22, overflow: "hidden", background: "var(--navy-700)", boxShadow: "0 24px 60px rgba(0,0,0,0.4)" }}>
+        <div style={{ position: "relative", aspectRatio: "16/9", borderRadius: 22, overflow: "hidden", background: "#334A55", boxShadow: "0 24px 60px rgba(0,0,0,0.4)" }}>
           {vid ? (
             <iframe
               src={`https://player.vimeo.com/video/${vid}?title=0&byline=0&portrait=0&dnt=1`}
@@ -328,7 +328,7 @@ function Garantie() {
             })}
           </div>
           {sel !== null && (
-            <div style={{ marginTop: 20, background: "var(--navy-500)", color: "#fff", borderRadius: 18, padding: "26px 30px", display: "flex", gap: 20, alignItems: "flex-start", animation: "fadeUp 0.3s var(--ease-out) both" }}>
+            <div style={{ marginTop: 20, background: "#334A55", color: "#fff", borderRadius: 18, padding: "26px 30px", display: "flex", gap: 20, alignItems: "flex-start", animation: "fadeUp 0.3s var(--ease-out) both" }}>
               {geraete[sel].img
                 ? <span style={{ flex: "none", width: 78, height: 78, borderRadius: 14, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", padding: 8 }}><img src={geraete[sel].img} alt={geraete[sel].name} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} /></span>
                 : <span style={{ flex: "none", width: 58, height: 58, borderRadius: 14, background: "var(--reh-red)", display: "flex", alignItems: "center", justifyContent: "center" }}><I name={geraete[sel].icon} size={32} color="#fff" /></span>}
@@ -491,11 +491,11 @@ function Team() {
                     zIndex: 10 - abs, opacity: abs === 2 ? 0.4 : 1,
                     filter: isCenter ? "none" : "grayscale(0.4) brightness(0.82)",
                     transition: "all 0.45s var(--ease-out)", cursor: isCenter ? "default" : "pointer",
-                    borderRadius: mob ? 16 : 20, overflow: "hidden", boxShadow: isCenter ? "0 22px 50px rgba(20,32,45,0.35)" : "0 10px 24px rgba(20,32,45,0.2)", background: "var(--neutral-150)" }}>
+                    borderRadius: mob ? 16 : 20, overflow: "hidden", boxShadow: isCenter ? "0 22px 50px rgba(51,74,85,0.35)" : "0 10px 24px rgba(51,74,85,0.2)", background: "var(--neutral-150)" }}>
                   <img src={m.img} alt={m.name} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   {isCenter && (
                     <React.Fragment>
-                      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "52%", background: "linear-gradient(180deg, transparent, rgba(20,32,45,0.82))", pointerEvents: "none" }} />
+                      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "52%", background: "linear-gradient(180deg, transparent, rgba(51,74,85,0.82))", pointerEvents: "none" }} />
                       <div style={{ position: "absolute", left: mob ? 12 : 18, right: mob ? 12 : 18, bottom: mob ? 12 : 16 }}>
                         <div style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: mob ? 16 : 22, color: "#fff", lineHeight: 1.12 }}>{m.name}</div>
                         <div style={{ fontSize: mob ? 12 : 14, fontWeight: 700, color: "var(--red-200)", marginTop: 2 }}>{m.rolle}</div>
@@ -594,7 +594,7 @@ function Referenzen() {
                   {r.img
                     ? <img src={r.img} alt={"Kundenküche " + (r.ort || "")} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                     : <image-slot id={"lp-ref-" + i} shape="rect" fit="cover" placeholder={"Kundenküche " + (r.ort || (i + 1))} style={{ width: "100%", height: "100%" }}></image-slot>}
-                  <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "26px 16px 14px", background: "linear-gradient(180deg, transparent, rgba(20,32,45,0.72))", display: "flex", alignItems: "center", gap: 7, color: "#fff", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 15 }}>
+                  <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "26px 16px 14px", background: "linear-gradient(180deg, transparent, rgba(51,74,85,0.72))", display: "flex", alignItems: "center", gap: 7, color: "#fff", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 15 }}>
                     <I name="map-pin" size={15} color="var(--red-300)" /> {r.ort ? "Kundenküche · " + r.ort : "Kundenküche"}
                   </div>
                 </div>
