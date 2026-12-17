@@ -15,9 +15,9 @@ window.LP = {
     vergleichZins: 7.9,       // Beispiel-Zins für Vergleich mit Ratenkredit
     mindestauftrag: "10.000",  // € Mindestauftragswert neue Küche
     // ▼▼ Aktions-Enddatum ▼▼
-    endDatum: "2026-11-30",    // YYYY-MM-DD
-    endDatumText: "30. November 2026",
-    monat: "November",
+    endDatum: "2026-12-31",    // YYYY-MM-DD
+    endDatumText: "31. Dezember 2026",
+    monat: "Dezember",
     // ▼▼ Verknappung: hauseigenes Montageteam = begrenzte Kapazität ▼▼
     plaetzeGesamt: 30,
     plaetzeFrei: 30,           // wird automatisch nach Datum berechnet (siehe unten)
@@ -167,7 +167,7 @@ window.LP = {
 
   faq: [
     { q: "Ist die 0 %-Finanzierung wirklich ohne Zinsen?", a: "Ja. Sie zahlen Ihre neue Küche in bis zu 60 Monatsraten, mit 0,00 % Sollzins und 0,00 % effektivem Jahreszins. Keine Gebühren, keine Anzahlung, kein Aufpreis. Bonität vorausgesetzt." },
-    { q: "Warum ist die Aktion auf 30 Kunden begrenzt?", a: "Die 60-Monats-Finanzierung zu 0 % ist ein festes Kontingent, das wir mit unserer Partnerbank für November vereinbart haben. Zudem kann unser Planungsteam nur eine begrenzte Zahl an Küchen gleichzeitig mit voller Sorgfalt begleiten." },
+    { q: "Warum ist die Aktion auf 30 Kunden begrenzt?", a: "Die 60-Monats-Finanzierung zu 0 % ist ein festes Kontingent, das wir mit unserer Partnerbank für Dezember vereinbart haben. Zudem kann unser Planungsteam nur eine begrenzte Zahl an Küchen gleichzeitig mit voller Sorgfalt begleiten." },
     { q: "Bin ich mit dem Formular zu etwas verpflichtet?", a: "Nein. Die Anfrage ist kostenlos und unverbindlich. Wir rufen Sie an und vereinbaren mit Ihnen einen persönlichen Planungstermin, ganz ohne Druck." },
     { q: "Bekomme ich den Geschirrspüler wirklich gratis?", a: "Ja. Zu Ihrer neuen Küche schenken wir Ihnen einen vollintegrierten Miele Geschirrspüler im Wert von 1.529 €. Unser Montageteam baut ihn direkt mit ein, und das Geschenk lässt sich mit der 0 %-Finanzierung kombinieren. Die genauen Bedingungen finden Sie in den Teilnahmebedingungen.³" },
     { q: "Was passiert beim Planungstermin?", a: "Ein Küchenplaner nimmt sich ca. 1,5 Stunden Zeit, plant Ihre Wunschküche in 3D und rechnet Ihnen die genaue Monatsrate aus. Bringen Sie gerne Ihre Raummaße oder Fotos mit." },
@@ -453,7 +453,7 @@ window.LP = {
   // Kleingedrucktes (rechtliche Hinweise)
   kleingedrucktes: [
     { titel: "1) Finanzierungshinweise", text: "Finanzierungsbeispiel: Barzahlungspreis 14.990,00 €, Gebühr 0,00 €, Anzahlung 0,00 € = Nettodarlehensbetrag 14.990,00 €, monatliche Rate 249,83 €, Laufzeit 60 Monate, Sollzins p. a. 0,00 %, effektiver Jahreszins und gebundener Sollzins 0,00 % p. a., Gesamtbetrag 14.990,00 €. Bonität vorausgesetzt. Partner ist die Cronbank AG, Hans-Strothoff-Platz 1, 63303 Dreieich. Die Angaben stellen zugleich das 2/3-Beispiel gemäß § 6a Abs. 4 PAngV dar." },
-    { titel: "2) Allgemeine Hinweise", text: "Aktion limitiert auf 30 Kundinnen und Kunden, gültig für Neuaufträge vom 01.11. bis 30.11.2026. Ausgenommen bereits getätigte Aufträge. Nicht mit anderen Aktionen kombinierbar. Alle Maße sind ca.-Maße. Technische Änderungen, Druckfehler und Irrtümer vorbehalten. Abgebildete Beispielpreise inkl. Lieferung und Montage." },
+    { titel: "2) Allgemeine Hinweise", text: "Aktion limitiert auf 30 Kundinnen und Kunden, gültig für Neuaufträge vom 01.12. bis 31.12.2026. Ausgenommen bereits getätigte Aufträge. Nicht mit anderen Aktionen kombinierbar. Alle Maße sind ca.-Maße. Technische Änderungen, Druckfehler und Irrtümer vorbehalten. Abgebildete Beispielpreise inkl. Lieferung und Montage." },
     { titel: "3) Geschirrspüler gratis", text: "Beim Kauf einer neuen Küche ab einem Kaufwert von 10.000 € erhalten Sie einen Geschirrspüler gratis dazu: Miele G 7191 SCVi 125 Edition, vollintegriert, Edelstahl (UVP 1.529 €). Keine Barauszahlung des Gegenwerts möglich. Solange der Vorrat reicht. Nicht mit anderen Aktionen kombinierbar." },
   ],
 };
