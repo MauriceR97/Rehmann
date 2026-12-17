@@ -109,7 +109,7 @@ function Hero() {
             <CTA size="xl">{window.npCta()}</CTA>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 22, color: "var(--neutral-300)", fontSize: 16, fontWeight: 600 }}>
-            <I name="shield-check" size={20} color="var(--red-300)" /> Nur 30 Plätze im November · unverbindlich & kostenlos
+            <I name="shield-check" size={20} color="var(--red-300)" /> Nur 30 Plätze im Dezember · unverbindlich & kostenlos
           </div>
         </div>
 
